@@ -1,11 +1,11 @@
-import { openai } from "@ai-sdk/openai";
+import { deepseek } from "@ai-sdk/deepseek";
 import { streamText, UIMessage, convertToModelMessages } from "ai";
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
-
+  
   const result = streamText({
-    model: openai("gpt-4o"),
+    model: deepseek("deepseek-chat"),
     messages: convertToModelMessages(messages),
   });
 
