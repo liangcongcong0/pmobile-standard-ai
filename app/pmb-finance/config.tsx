@@ -31,60 +31,6 @@ export const FinanceConfig = {
   
   // 工具配置
   tools: {
-    recommendProduct: {
-      name: "推荐理财产品",
-      description: "根据客户的风险偏好和投资期限推荐合适的理财产品",
-      parameters: {
-        type: "object",
-        properties: {
-          riskLevel: {
-            type: "string",
-            description: "风险等级：保守型、稳健型、平衡型、成长型、激进型",
-            enum: ["conservative", "stable", "balanced", "growth", "aggressive"]
-          },
-          investmentAmount: {
-            type: "number",
-            description: "投资金额"
-          },
-          investmentPeriod: {
-            type: "number",
-            description: "投资期限（天数）"
-          }
-        },
-        required: ["riskLevel"]
-      }
-    },
-    calculateExpectedReturn: {
-      name: "计算预期收益",
-      description: "根据购买金额和持有期限计算预期收益",
-      parameters: {
-        type: "object",
-        properties: {
-          amount: {
-            type: "number",
-            description: "购买金额"
-          },
-          days: {
-            type: "number", 
-            description: "持有天数"
-          },
-          rate: {
-            type: "number",
-            description: "预期年化收益率"
-          }
-        },
-        required: ["amount", "days", "rate"]
-      }
-    },
-    riskAssessment: {
-      name: "风险评估",
-      description: "进行投资风险承受能力评估",
-      parameters: {
-        type: "object",
-        properties: {},
-        required: []
-      }
-    }
   },
   
   // 页面上下文
@@ -93,10 +39,6 @@ export const FinanceConfig = {
     page: "main",
     userType: "customer",
     availableActions: [
-      "recommend",
-      "query",
-      "riskAssessment",
-      "compare"
     ]
   }
 };
