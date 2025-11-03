@@ -8,6 +8,7 @@ export const ToolFallback: ToolCallMessagePartComponent = ({
   argsText,
   result,
 }) => {
+  console.log("[ToolFallback] 被调用，toolName:", toolName, "result:", result);
   const [isCollapsed, setIsCollapsed] = useState(true);
   return (
     <div className="aui-tool-fallback-root mb-4 flex w-full flex-col gap-3 rounded-lg border py-3">
