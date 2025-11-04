@@ -35,7 +35,23 @@ import {
 
 import { cn } from "@/lib/utils";
 
-export const Thread: FC = () => {
+interface Suggestion {
+  title: string;
+  label: string;
+  action: string;
+}
+
+interface ThreadProps {
+  welcomeMessage?: string;
+  welcomeSubMessage?: string;
+  suggestions?: Suggestion[];
+}
+
+export const Thread: FC<ThreadProps> = ({
+  welcomeMessage = "Hello there!",
+  welcomeSubMessage = "How can I help you today?",
+  suggestions = [],
+}) => {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
@@ -47,7 +63,11 @@ export const Thread: FC = () => {
         >
           <ThreadPrimitive.Viewport className="aui-thread-viewport relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll px-4">
             <ThreadPrimitive.If empty>
-              <ThreadWelcome />
+              <ThreadWelcome
+                welcomeMessage={welcomeMessage}
+                welcomeSubMessage={welcomeSubMessage}
+                suggestions={suggestions}
+              />
             </ThreadPrimitive.If>
 
             <ThreadPrimitive.Messages
@@ -84,7 +104,11 @@ const ThreadScrollToBottom: FC = () => {
   );
 };
 
-const ThreadWelcome: FC = () => {
+const ThreadWelcome: FC<{
+  welcomeMessage: string;
+  welcomeSubMessage: string;
+  suggestions: Suggestion[];
+}> = ({ welcomeMessage, welcomeSubMessage, suggestions }) => {
   return (
     <div className="aui-thread-welcome-root mx-auto my-auto flex w-full max-w-[var(--thread-max-width)] flex-grow flex-col">
       <div className="aui-thread-welcome-center flex w-full flex-grow flex-col items-center justify-center">
@@ -95,7 +119,7 @@ const ThreadWelcome: FC = () => {
             exit={{ opacity: 0, y: 10 }}
             className="aui-thread-welcome-message-motion-1 text-2xl font-semibold"
           >
-            Hello there!
+            {welcomeMessage}
           </m.div>
           <m.div
             initial={{ opacity: 0, y: 10 }}
@@ -104,40 +128,47 @@ const ThreadWelcome: FC = () => {
             transition={{ delay: 0.1 }}
             className="aui-thread-welcome-message-motion-2 text-2xl text-muted-foreground/65"
           >
-            How can I help you today?
+            {welcomeSubMessage}
           </m.div>
         </div>
       </div>
-      <ThreadSuggestions />
+      <ThreadSuggestions suggestions={suggestions} />
     </div>
   );
 };
 
-const ThreadSuggestions: FC = () => {
+const ThreadSuggestions: FC<{
+  suggestions: Suggestion[];
+}> = ({ suggestions }) => {
+  // 如果没有提供建议，使用默认建议
+  const defaultSuggestions: Suggestion[] = [
+    {
+      title: "What's the weather",
+      label: "in San Francisco?",
+      action: "What's the weather in San Francisco?",
+    },
+    {
+      title: "Explain React hooks",
+      label: "like useState and useEffect",
+      action: "Explain React hooks like useState and useEffect",
+    },
+    {
+      title: "Write a SQL query",
+      label: "to find top customers",
+      action: "Write a SQL query to find top customers",
+    },
+    {
+      title: "Create a meal plan",
+      label: "for healthy weight loss",
+      action: "Create a meal plan for healthy weight loss",
+    },
+  ];
+
+  const suggestionsToUse = suggestions.length > 0 ? suggestions : defaultSuggestions;
+
   return (
     <div className="aui-thread-welcome-suggestions grid w-full gap-2 pb-4 @md:grid-cols-2">
-      {[
-        {
-          title: "What's the weather",
-          label: "in San Francisco?",
-          action: "What's the weather in San Francisco?",
-        },
-        {
-          title: "Explain React hooks",
-          label: "like useState and useEffect",
-          action: "Explain React hooks like useState and useEffect",
-        },
-        {
-          title: "Write a SQL query",
-          label: "to find top customers",
-          action: "Write a SQL query to find top customers",
-        },
-        {
-          title: "Create a meal plan",
-          label: "for healthy weight loss",
-          action: "Create a meal plan for healthy weight loss",
-        },
-      ].map((suggestedAction, index) => (
+      {suggestionsToUse.map((suggestedAction, index) => (
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

@@ -1,4 +1,6 @@
 // 理财助手配置
+import { financeTools } from "@/lib/tools-registry";
+
 export const FinanceConfig = {
   // 欢迎语配置
   welcomeMessage: "您好！我是您的理财小助手",
@@ -29,9 +31,8 @@ export const FinanceConfig = {
     },
   ],
   
-  // 工具配置
-  tools: {
-  },
+  // 工具配置 - 从全局注册中导入
+  tools: financeTools,
   
   // 页面上下文
   pageContext: {

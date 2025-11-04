@@ -25,6 +25,7 @@ export default function IncomeExpensePage() {
       api: "/api/chat",
       body: {
         system: IncomeExpenseConfig.instruction,
+        tools: IncomeExpenseConfig.tools,
       },
     }),
   });

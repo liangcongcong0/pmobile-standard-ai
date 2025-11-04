@@ -25,6 +25,7 @@ export default function CreditCardPage() {
       api: "/api/chat",
       body: {
         system: CreditCardConfig.instruction,
+        tools: CreditCardConfig.tools,
       },
     }),
   });

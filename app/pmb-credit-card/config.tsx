@@ -1,4 +1,6 @@
 // 信用卡助手配置
+import { creditCardTools } from "@/lib/tools-registry";
+
 export const CreditCardConfig = {
   // 欢迎语配置
   welcomeMessage: "您好！我是您的信用卡小助手",
@@ -42,18 +44,8 @@ export const CreditCardConfig = {
     },
   ],
   
-  // 工具配置
-  tools: {
-    queryCreditCardBill: {
-      name: "查询信用卡账单",
-      description: "查询用户的信用卡账单信息，包括已出账单和未出账单",
-      parameters: {
-        type: "object",
-        properties: {},
-        required: []
-      }
-    }
-  },
+  // 工具配置 - 从全局注册中导入
+  tools: creditCardTools,
   
   // 页面上下文
   pageContext: {

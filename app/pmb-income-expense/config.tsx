@@ -1,4 +1,6 @@
 // 收支分析助手配置
+import { incomeExpenseTools } from "@/lib/tools-registry";
+
 export const IncomeExpenseConfig = {
   // 欢迎语配置
   welcomeMessage: "您好！我是您的收支分析小助手",
@@ -42,18 +44,8 @@ export const IncomeExpenseConfig = {
     },
   ],
   
-  // 工具配置
-  tools: {
-    queryIncomeExpense: {
-      name: "查询收支分析",
-      description: "查询用户的收支分析报告，包括收入、支出、结余等信息",
-      parameters: {
-        type: "object",
-        properties: {},
-        required: []
-      }
-    }
-  },
+  // 工具配置 - 从全局注册中导入
+  tools: incomeExpenseTools,
   
   // 页面上下文
   pageContext: {

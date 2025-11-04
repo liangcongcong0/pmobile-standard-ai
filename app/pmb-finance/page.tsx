@@ -21,6 +21,7 @@ export default function FinancePage() {
       api: "/api/chat",
       body: {
         system: FinanceConfig.instruction,
+        tools: FinanceConfig.tools,
         initialMessages: [
           {
             id: "welcome",
