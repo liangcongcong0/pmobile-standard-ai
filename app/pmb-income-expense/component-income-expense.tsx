@@ -3,9 +3,12 @@
 import { makeAssistantToolUI } from "@assistant-ui/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
-import { ArrowRight, ChevronDown, User, Utensils, Car, ShoppingBag, Gamepad2, RefreshCw, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronDown, User, Utensils, Car, ShoppingBag, Gamepad2, RefreshCw, TrendingUp, Wallet } from "lucide-react";
 
 type IncomeExpenseArgs = {
   confirm?: boolean;
@@ -120,23 +123,20 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
     switch (selectedView) {
       case "income":
         return {
-          title: "总收入(元)",
+          title: "总收入",
           amount: data.totalIncome,
-          color: "#FF4D4F",
           period: data.period,
         };
       case "expense":
         return {
-          title: "总支出(元)",
+          title: "总支出",
           amount: data.totalExpense,
-          color: "#03B57A",
           period: data.period,
         };
       case "balance":
         return {
-          title: "总收入(元)",
-          amount: data.totalIncome,
-          color: "#FF4D4F",
+          title: "收支结余",
+          amount: data.balance,
           period: data.period,
         };
     }
@@ -160,27 +160,25 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
     if (viewMode === "detail") {
       // 明细模式
       return (
-        <div className="bg-white rounded-lg overflow-hidden">
+        <div className="space-y-0">
           {currentData.slice(0, detailShowCount).map((item: any, index: number) => (
-            <div key={index} className="p-4 border-b border-gray-100 last:border-b-0">
-              <div className="flex justify-between items-start">
+            <div key={index}>
+              <div className="flex justify-between items-start py-3">
                 <div className="flex-1">
-                  <div className="text-gray-800 font-medium text-sm mb-1">{item.name}</div>
-                  <div className="text-gray-500 text-xs">{item.bank}</div>
+                  <div className="text-foreground font-medium text-sm mb-1">{item.name}</div>
+                  <div className="text-muted-foreground text-xs">{item.bank}</div>
                 </div>
-                <div className="text-right">
-                  <div
-                    className="font-semibold text-sm"
-                    style={{
-                      color: selectedView === "income" ? "#FF4D4F" : "#03B57A",
-                    }}
-                  >
-                    {selectedView === "income" ? "+" : ""}
-                    {formatCurrency(item.amount)}元
+                <div className="text-right ml-4">
+                  <div className="font-semibold text-sm text-foreground">
+                    {selectedView === "income" ? "+" : "-"}
+                    ¥{formatCurrency(item.amount)}
                   </div>
-                  <div className="text-gray-400 text-xs">{item.time}</div>
+                  <div className="text-muted-foreground text-xs mt-1">{item.time}</div>
                 </div>
               </div>
+              {index < Math.min(detailShowCount - 1, currentData.length - 1) && (
+                <Separator />
+              )}
             </div>
           ))}
         </div>
@@ -188,46 +186,49 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
     } else {
       // 分类模式
       return (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {currentData.slice(0, isExpanded ? currentData.length : 3).map((category: any, index: number) => {
             const IconComponent = getCategoryIcon(category.name);
 
             return (
-              <div key={category.name} className="bg-white rounded-lg p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3 flex-1">
-                    <div
-                      className="size-8 rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: `${category.color}20` }}
-                    >
-                      <IconComponent className="size-4" style={{ color: category.color }} />
+              <Card key={category.name} className="border-border">
+                <CardContent className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3 flex-1">
+                      <div 
+                        className="size-10 rounded-full flex items-center justify-center"
+                        style={{
+                          background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.15) 0%, rgba(84, 101, 250, 0.15) 100%)'
+                        }}
+                      >
+                        <IconComponent className="size-5" style={{ color: '#5465FA' }} />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-foreground font-medium text-sm">{category.name}</span>
+                          <Badge variant="outline" className="text-xs">
+                            {category.percentage}% · {category.count}笔
+                          </Badge>
+                        </div>
+                        <div className="w-full bg-muted rounded-full h-2">
+                          <div
+                            className="h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${category.percentage}%`,
+                              background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)'
+                            }}
+                          />
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-gray-800 font-medium text-sm">{category.name}</span>
-                        <span className="text-gray-500 text-xs">
-                          {category.percentage}% ({category.count}笔)
-                        </span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className="h-2 rounded-full transition-all duration-300"
-                          style={{
-                            width: `${category.percentage}%`,
-                            backgroundColor: category.color,
-                          }}
-                        />
-                      </div>
+                    <div className="ml-4">
+                      <span className="text-lg font-semibold text-foreground">
+                        ¥{formatCurrency(category.amount)}
+                      </span>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-2 ml-4">
-                    <span className="text-lg font-semibold text-gray-800">
-                      {formatCurrency(category.amount)}
-                    </span>
-                    <ArrowRight className="size-4 text-gray-400" />
-                  </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             );
           })}
         </div>
@@ -245,13 +246,13 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
         name: "总支出",
         value: parseFloat(expensePercentage),
         amount: data.totalExpense,
-        color: "#03B57A",
+        color: "#9A86FC",
       },
       {
         name: "结余",
         value: parseFloat(balancePercentage),
         amount: data.balance,
-        color: "#AAABFD",
+        color: "#5465FA",
       },
     ];
 
@@ -279,19 +280,24 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
         </div>
 
         {/* 数据标签 */}
-        <div className="space-y-6">
-          <div className="text-right">
-            <div className="text-gray-500 text-sm mb-1">{expensePercentage}%</div>
-            <div className="text-gray-700 text-sm font-medium mb-2">总支出(元)</div>
-            <div className="text-lg font-bold" style={{ color: "#03B57A" }}>
-              {formatCurrency(data.totalExpense)}
+        <div className="space-y-6 flex-1 pl-6">
+          <div className="flex items-center justify-between">
+            <div className="text-muted-foreground text-sm">总支出</div>
+            <div className="text-right">
+              <div className="text-muted-foreground text-xs mb-1">{expensePercentage}%</div>
+              <div className="text-lg font-bold text-foreground">
+                ¥{formatCurrency(data.totalExpense)}
+              </div>
             </div>
           </div>
-          <div className="text-right">
-            <div className="text-gray-500 text-sm mb-1">{balancePercentage}%</div>
-            <div className="text-gray-700 text-sm font-medium mb-2">结余(元)</div>
-            <div className="text-lg font-bold" style={{ color: "#AAABFD" }}>
-              {formatCurrency(data.balance)}
+          <Separator />
+          <div className="flex items-center justify-between">
+            <div className="text-muted-foreground text-sm">结余</div>
+            <div className="text-right">
+              <div className="text-muted-foreground text-xs mb-1">{balancePercentage}%</div>
+              <div className="text-lg font-bold text-foreground">
+                ¥{formatCurrency(data.balance)}
+              </div>
             </div>
           </div>
         </div>
@@ -302,157 +308,150 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
   const currentViewInfo = getCurrentViewInfo();
 
   return (
-    <div className="w-full max-w-[400px] mx-auto space-y-4">
-      <div
-        className="p-6 space-y-6 relative"
+    <Card className="overflow-hidden border-border shadow-sm">
+      {/* 卡片头部 */}
+      <CardHeader 
+        className="border-b border-border px-4 py-3"
         style={{
-          background: "linear-gradient(270deg, #DDD2F9 0%, #D3E7FC 100%)",
-          boxShadow: "0px 2px 14px 0px rgba(97,79,236,0.1)",
-          borderRadius: "30px",
-          border: "2px solid transparent",
-          backgroundClip: "padding-box",
+          background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.1) 0%, rgba(84, 101, 250, 0.1) 100%)'
         }}
       >
-        {/* 边框渐变效果 */}
-        <div
-          className="absolute inset-0 rounded-[30px] p-[2px]"
-          style={{
-            background: "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0))",
-            mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            maskComposite: "xor",
-            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            WebkitMaskComposite: "xor",
-            pointerEvents: "none",
+        <div className="flex items-center gap-2">
+          <Wallet className="h-5 w-5" style={{ color: '#5465FA' }} />
+          <h3 className="text-lg font-semibold text-foreground">收支分析</h3>
+        </div>
+      </CardHeader>
+
+      {/* 页签切换 */}
+      <div className="flex border-b border-border bg-background">
+        <button
+          onClick={() => {
+            setSelectedView("income");
+            setDetailShowCount(5);
+            setIsExpanded(false);
           }}
-        />
+          className={cn(
+            "flex-1 px-4 py-3 text-sm font-medium transition-colors relative",
+            selectedView === "income"
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+          style={selectedView === "income" ? {
+            borderBottom: '2px solid',
+            borderImage: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%) 1',
+            color: '#5465FA'
+          } : {}}
+        >
+          收入
+        </button>
+        <button
+          onClick={() => {
+            setSelectedView("expense");
+            setDetailShowCount(5);
+            setIsExpanded(false);
+          }}
+          className={cn(
+            "flex-1 px-4 py-3 text-sm font-medium transition-colors relative",
+            selectedView === "expense"
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+          style={selectedView === "expense" ? {
+            borderBottom: '2px solid',
+            borderImage: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%) 1',
+            color: '#5465FA'
+          } : {}}
+        >
+          支出
+        </button>
+        <button
+          onClick={() => {
+            setSelectedView("balance");
+            setDetailShowCount(5);
+            setIsExpanded(false);
+          }}
+          className={cn(
+            "flex-1 px-4 py-3 text-sm font-medium transition-colors relative",
+            selectedView === "balance"
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+          style={selectedView === "balance" ? {
+            borderBottom: '2px solid',
+            borderImage: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%) 1',
+            color: '#5465FA'
+          } : {}}
+        >
+          结余
+        </button>
+      </div>
 
-        {/* 标题栏 - 收入/支出/结余切换 */}
-        <div className="flex justify-center relative z-10">
-          <div
-            className="flex space-x-1"
-            style={{
-              boxShadow: "0px 10px 10px 0px rgba(105,88,240,0.06)",
-              borderRadius: "20px",
-              border: "1px solid #FFFFFF",
-              padding: "4px",
-            }}
-          >
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSelectedView("income");
-                setDetailShowCount(5);
-                setIsExpanded(false);
-              }}
-              className={cn(
-                "px-4 py-1 rounded-full text-sm transition-all",
-                selectedView === "income"
-                  ? "text-gray-800 bg-white shadow-sm"
-                  : "text-gray-600 hover:bg-white/50"
-              )}
-            >
-              收入
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSelectedView("expense");
-                setDetailShowCount(5);
-                setIsExpanded(false);
-              }}
-              className={cn(
-                "px-4 py-1 rounded-full text-sm transition-all",
-                selectedView === "expense"
-                  ? "text-gray-800 bg-white shadow-sm"
-                  : "text-gray-600 hover:bg-white/50"
-              )}
-            >
-              支出
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSelectedView("balance");
-                setDetailShowCount(5);
-                setIsExpanded(false);
-              }}
-              className={cn(
-                "px-4 py-1 rounded-full text-sm transition-all",
-                selectedView === "balance"
-                  ? "text-gray-800 bg-white shadow-sm"
-                  : "text-gray-600 hover:bg-white/50"
-              )}
-            >
-              结余
-            </Button>
-          </div>
-        </div>
-
+      <CardContent className="p-4 space-y-4">
         {/* 标题和时间，按类型/按明细切换 */}
-        <div className="flex justify-between items-start relative z-10">
-          <h2 className="text-gray-700 text-sm font-medium">{currentViewInfo.title}</h2>
-          <div className="flex items-center space-x-2">
-            <span className="text-gray-600 text-sm">{currentViewInfo.period}</span>
-            {/* 只有在收入和支出视图时显示切换按钮 */}
-            {selectedView !== "balance" && (
-              <div className="flex space-x-1">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setViewMode("type");
-                    setDetailShowCount(5);
-                  }}
-                  className={cn(
-                    "px-3 py-1 rounded-lg text-xs transition-all",
-                    viewMode === "type" ? "text-blue-600 bg-blue-50" : "text-gray-600 hover:bg-white/50"
-                  )}
-                >
-                  按类型
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setViewMode("detail");
-                    setDetailShowCount(5);
-                  }}
-                  className={cn(
-                    "px-3 py-1 rounded-lg text-xs transition-all",
-                    viewMode === "detail" ? "text-blue-600 bg-blue-50" : "text-gray-600 hover:bg-white/50"
-                  )}
-                >
-                  按明细
-                </Button>
-              </div>
-            )}
+        <div className="flex justify-between items-center">
+          <div>
+            <h2 className="text-sm font-medium text-muted-foreground mb-1">{currentViewInfo.title}</h2>
+            <div className="text-2xl font-bold text-foreground">
+              ¥{formatCurrency(currentViewInfo.amount)}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-xs text-muted-foreground mb-1">统计周期</div>
+            <div className="text-sm font-medium text-foreground">{currentViewInfo.period}</div>
           </div>
         </div>
 
-        {/* 总金额 */}
-        <div className="text-3xl font-bold relative z-10" style={{ color: currentViewInfo.color }}>
-          {formatCurrency(currentViewInfo.amount)}
-        </div>
+        {/* 只有在收入和支出视图时显示切换按钮 */}
+        {selectedView !== "balance" && (
+          <div className="flex gap-2">
+            <Button
+              variant={viewMode === "type" ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setViewMode("type");
+                setDetailShowCount(5);
+              }}
+              className={viewMode === "type" ? "text-white shadow-md flex-1" : "border-[#9A86FC] text-[#5465FA] flex-1"}
+              style={viewMode === "type" ? {
+                background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)'
+              } : {}}
+            >
+              按类型
+            </Button>
+            <Button
+              variant={viewMode === "detail" ? "default" : "outline"}
+              size="sm"
+              onClick={() => {
+                setViewMode("detail");
+                setDetailShowCount(5);
+              }}
+              className={viewMode === "detail" ? "text-white shadow-md flex-1" : "border-[#9A86FC] text-[#5465FA] flex-1"}
+              style={viewMode === "detail" ? {
+                background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)'
+              } : {}}
+            >
+              按明细
+            </Button>
+          </div>
+        )}
+
+        <Separator />
 
         {/* 内容区域 */}
-        <div className="relative z-10">
+        <div>
           {selectedView === "balance" ? (
             renderBalancePieChart()
           ) : (
             <>
               {renderDetailList()}
 
-              {/* 展开/查看更多按钮 - 移到卡片内 */}
+              {/* 展开/查看更多按钮 */}
               <div className="flex justify-center mt-4">
                 {viewMode === "type" && getCurrentData().length > 3 ? (
-                  // 按类型模式的展开按钮
                   <Button
                     variant="ghost"
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="text-gray-600 hover:text-gray-800 flex items-center space-x-1"
+                    className="text-muted-foreground hover:text-foreground flex items-center gap-1"
                     size="sm"
                   >
                     <span>{isExpanded ? "收起" : "展开"}</span>
@@ -461,25 +460,24 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
                     />
                   </Button>
                 ) : viewMode === "detail" && getCurrentData().length > detailShowCount ? (
-                  // 按明细模式的查看更多按钮
                   <Button
                     variant="ghost"
                     onClick={() => {
                       setDetailShowCount((prev) => Math.min(prev + 5, getCurrentData().length));
                     }}
-                    className="text-gray-600 hover:text-gray-800 flex items-center space-x-1"
+                    className="text-muted-foreground hover:text-foreground flex items-center gap-1"
                     size="sm"
                   >
-                    <span>查看更多明细记录 ({getCurrentData().length - detailShowCount}条)</span>
-                    <ArrowRight className="size-4" />
+                    <span>查看更多 ({getCurrentData().length - detailShowCount}条)</span>
+                    <ArrowRight className="w-4 h-4" />
                   </Button>
                 ) : null}
               </div>
             </>
           )}
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };
 
