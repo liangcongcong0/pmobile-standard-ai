@@ -39,116 +39,13 @@ const mockQueryIncomeExpenseAPI = async (): Promise<{
   // 模拟网络延迟
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  return {
-    period: "2025年4月",
-    totalIncome: 15231.21,
-    totalExpense: 11231.21,
-    balance: 4000.00,
-    incomeDetails: [
-      {
-        name: "招商银行-张三",
-        bank: "科蓝银行 (I244)",
-        amount: 2000.00,
-        time: "2025-04-20 15:12:34"
-      },
-      {
-        name: "招商银行-张三",
-        bank: "科蓝银行 (I244)",
-        amount: 2000.00,
-        time: "2025-04-19 15:12:34"
-      },
-      {
-        name: "银证转账",
-        bank: "科蓝银行 (I244)",
-        amount: 2000.00,
-        time: "2025-04-17 15:12:34"
-      },
-      {
-        name: "工资收入",
-        bank: "科蓝银行 (I244)",
-        amount: 8000.00,
-        time: "2025-04-05 10:00:00"
-      },
-      {
-        name: "投资收益",
-        bank: "科蓝银行 (I244)",
-        amount: 1231.21,
-        time: "2025-04-15 14:30:00"
-      }
-    ],
-    expenseDetails: [
-      {
-        name: "向他人转账",
-        bank: "科蓝银行 (I244)",
-        amount: 8000.00,
-        time: "2025-04-18 14:32:00"
-      },
-      {
-        name: "餐饮",
-        bank: "科蓝银行 (I244)",
-        amount: 2000.00,
-        time: "2025-04-17 12:15:00"
-      },
-      {
-        name: "出行",
-        bank: "科蓝银行 (I244)",
-        amount: 1000.00,
-        time: "2025-04-16 08:30:00"
-      },
-      {
-        name: "购物消费",
-        bank: "科蓝银行 (I244)",
-        amount: 231.21,
-        time: "2025-04-10 16:45:00"
-      }
-    ],
-    incomeCategories: [
-      {
-        name: "他人转账",
-        percentage: 52.52,
-        count: 3,
-        amount: 8000.00,
-        color: "#FF4D4F"
-      },
-      {
-        name: "股票",
-        percentage: 26.26,
-        count: 1,
-        amount: 4000.00,
-        color: "#FF7875"
-      },
-      {
-        name: "公积金提取",
-        percentage: 19.70,
-        count: 1,
-        amount: 3000.00,
-        color: "#FFA39E"
-      }
-    ],
-    expenseCategories: [
-      {
-        name: "向他人转账",
-        percentage: 71.81,
-        count: 1,
-        amount: 8000.00,
-        color: "#03B57A"
-      },
-      {
-        name: "餐饮",
-        percentage: 17.31,
-        count: 5,
-        amount: 2000.00,
-        color: "#36CFC9"
-      },
-      {
-        name: "出行",
-        percentage: 8.65,
-        count: 2,
-        amount: 1000.00,
-        color: "#5CDBD3"
-      }
-    ]
-  };
+  // 从 JSON 文件读取 mock 数据
+  const response = await fetch("/bankdata/income-expense.json");
+  if (!response.ok) {
+    throw new Error("Failed to fetch income expense data");
+  }
+  const data = await response.json();
+  return data;
 };
 
 // 定义收支查询工具
