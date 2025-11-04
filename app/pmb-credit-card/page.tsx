@@ -5,11 +5,11 @@ import {
   useChatRuntime,
   AssistantChatTransport,
 } from "@assistant-ui/react-ai-sdk";
-import { CreditCardThread } from "./credit-card-thread";
+import { Thread } from "@/components/assistant-ui/thread";
 import { AppLayout } from "@/components/assistant-ui/app-layout";
+import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { CreditCardConfig } from "./config";
-import { BillQueryTool } from "./tool-bill-query";
-import { BillQueryToolUI } from "./component-bill-query";
+import { allTools } from "@/lib/tools-registry";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -25,7 +25,7 @@ export default function CreditCardPage() {
       api: "/api/chat",
       body: {
         system: CreditCardConfig.instruction,
-        tools: CreditCardConfig.tools,
+        tools: allTools, // 使用所有工具，支持跨模块调用
       },
     }),
   });
@@ -41,11 +41,9 @@ export default function CreditCardPage() {
 
   return (
     <AppLayout runtime={runtime} breadcrumbs={breadcrumbs}>
-      {/* 注册前端工具（包含执行逻辑） */}
-      <BillQueryTool />
-      {/* 注册工具 UI */}
-      <BillQueryToolUI />
-      <CreditCardThread
+      {/* 注册所有工具组件和UI组件 */}
+      <AllToolsRegistry />
+      <Thread
         welcomeMessage={CreditCardConfig.welcomeMessage}
         welcomeSubMessage={CreditCardConfig.welcomeSubMessage}
         suggestions={CreditCardConfig.suggestions}

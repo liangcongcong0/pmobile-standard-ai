@@ -7,13 +7,9 @@ import {
 } from "@assistant-ui/react-ai-sdk";
 import { Thread } from "@/components/assistant-ui/thread";
 import { AppLayout } from "@/components/assistant-ui/app-layout";
+import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { allTools } from "@/lib/tools-registry";
 import { MainConfig } from "@/app/main-config";
-// 导入所有工具组件
-import { BillQueryTool } from "@/app/pmb-credit-card/tool-bill-query";
-import { BillQueryToolUI } from "@/app/pmb-credit-card/component-bill-query";
-import { IncomeExpenseTool } from "@/app/pmb-income-expense/tool-income-expense";
-import { IncomeExpenseToolUI } from "@/app/pmb-income-expense/component-income-expense";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -44,12 +40,8 @@ export const Assistant = () => {
 
   return (
     <AppLayout runtime={runtime} breadcrumbs={breadcrumbs}>
-      {/* 注册所有工具组件（包含执行逻辑） */}
-      <BillQueryTool />
-      <IncomeExpenseTool />
-      {/* 注册所有工具 UI */}
-      <BillQueryToolUI />
-      <IncomeExpenseToolUI />
+      {/* 注册所有工具组件和UI组件 */}
+      <AllToolsRegistry />
       <Thread
         welcomeMessage={MainConfig.welcomeMessage}
         welcomeSubMessage={MainConfig.welcomeSubMessage}

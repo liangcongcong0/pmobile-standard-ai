@@ -5,9 +5,11 @@ import {
   useChatRuntime,
   AssistantChatTransport,
 } from "@assistant-ui/react-ai-sdk";
-import { FinanceThread } from "./finance-thread";
+import { Thread } from "@/components/assistant-ui/thread";
 import { AppLayout } from "@/components/assistant-ui/app-layout";
+import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { FinanceConfig } from "./config";
+import { allTools } from "@/lib/tools-registry";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -21,7 +23,7 @@ export default function FinancePage() {
       api: "/api/chat",
       body: {
         system: FinanceConfig.instruction,
-        tools: FinanceConfig.tools,
+        tools: allTools, // 使用所有工具，支持跨模块调用
         initialMessages: [
           {
             id: "welcome",
@@ -44,7 +46,9 @@ export default function FinancePage() {
 
   return (
     <AppLayout runtime={runtime} breadcrumbs={breadcrumbs}>
-      <FinanceThread
+      {/* 注册所有工具组件和UI组件 */}
+      <AllToolsRegistry />
+      <Thread
         welcomeMessage={FinanceConfig.welcomeMessage}
         welcomeSubMessage={FinanceConfig.welcomeSubMessage}
         suggestions={FinanceConfig.suggestions}

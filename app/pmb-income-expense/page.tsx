@@ -5,11 +5,11 @@ import {
   useChatRuntime,
   AssistantChatTransport,
 } from "@assistant-ui/react-ai-sdk";
-import { IncomeExpenseThread } from "./income-expense-thread";
+import { Thread } from "@/components/assistant-ui/thread";
 import { AppLayout } from "@/components/assistant-ui/app-layout";
+import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { IncomeExpenseConfig } from "./config";
-import { IncomeExpenseTool } from "./tool-income-expense";
-import { IncomeExpenseToolUI } from "./component-income-expense";
+import { allTools } from "@/lib/tools-registry";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -25,7 +25,7 @@ export default function IncomeExpensePage() {
       api: "/api/chat",
       body: {
         system: IncomeExpenseConfig.instruction,
-        tools: IncomeExpenseConfig.tools,
+        tools: allTools, // 使用所有工具，支持跨模块调用
       },
     }),
   });
@@ -41,11 +41,9 @@ export default function IncomeExpensePage() {
 
   return (
     <AppLayout runtime={runtime} breadcrumbs={breadcrumbs}>
-      {/* 注册前端工具（包含执行逻辑） */}
-      <IncomeExpenseTool />
-      {/* 注册工具 UI */}
-      <IncomeExpenseToolUI />
-      <IncomeExpenseThread
+      {/* 注册所有工具组件和UI组件 */}
+      <AllToolsRegistry />
+      <Thread
         welcomeMessage={IncomeExpenseConfig.welcomeMessage}
         welcomeSubMessage={IncomeExpenseConfig.welcomeSubMessage}
         suggestions={IncomeExpenseConfig.suggestions}
