@@ -8,6 +8,8 @@ import { BillQueryTool } from "@/app/pmb-credit-card/tool-bill-query";
 import { BillQueryToolUI } from "@/app/pmb-credit-card/component-bill-query";
 import { IncomeExpenseTool } from "@/app/pmb-income-expense/tool-income-expense";
 import { IncomeExpenseToolUI } from "@/app/pmb-income-expense/component-income-expense";
+import { AssetAllocationTool } from "@/app/pmb-asset-allocation/tool-asset-allocation";
+import { AssetAllocationToolUI } from "@/app/pmb-asset-allocation/component-asset-allocation";
 
 export const AllToolsRegistry = () => {
   return (
@@ -15,9 +17,11 @@ export const AllToolsRegistry = () => {
       {/* 注册所有工具组件（包含执行逻辑） */}
       <BillQueryTool />
       <IncomeExpenseTool />
+      <AssetAllocationTool />
       {/* 注册所有工具 UI */}
       <BillQueryToolUI />
       <IncomeExpenseToolUI />
+      <AssetAllocationToolUI />
     </>
   );
 };

@@ -34,6 +34,19 @@ export const financeTools = {
   // 未来可以在这里添加理财相关的工具
 };
 
+// 资产配置模块工具
+export const assetAllocationTools = {
+  queryAssetAllocation: {
+    name: "查询资产配置",
+    description: "查询用户的资产配置信息，包括活钱资产、稳健资产、进取资产和保障资产",
+    parameters: {
+      type: "object",
+      properties: {},
+      required: []
+    }
+  }
+};
+
 /**
  * 所有工具的合并注册表
  * 主页面可以使用此对象访问所有工具
@@ -42,12 +55,13 @@ export const allTools = {
   ...creditCardTools,
   ...incomeExpenseTools,
   ...financeTools,
+  ...assetAllocationTools,
 };
 
 /**
  * 获取指定模块的工具
  */
-export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance') {
+export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance' | 'assetAllocation') {
   switch (module) {
     case 'creditCard':
       return creditCardTools;
@@ -55,6 +69,8 @@ export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance
       return incomeExpenseTools;
     case 'finance':
       return financeTools;
+    case 'assetAllocation':
+      return assetAllocationTools;
     default:
       return {};
   }
