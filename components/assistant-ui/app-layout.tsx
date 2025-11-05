@@ -6,6 +6,7 @@ import { useChatRuntime } from "@assistant-ui/react-ai-sdk";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
 import { AppHeader, BreadcrumbItem } from "./app-header";
+import "@/lib/stream-fix";
 
 export interface AppLayoutProps {
   children: React.ReactNode;
