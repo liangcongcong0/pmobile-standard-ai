@@ -47,6 +47,36 @@ export const assetAllocationTools = {
   }
 };
 
+// ECharts 图表展示工具
+export const echartsTools = {
+  displayECharts: {
+    name: "展示图表",
+    description: "展示 ECharts 图表。当需要向用户展示图表、可视化数据时（如饼图、柱状图、折线图等），使用此工具。",
+    parameters: {
+      type: "object",
+      properties: {
+        option: {
+          type: "object",
+          description: "ECharts 图表配置对象，完整的 option 配置"
+        },
+        title: {
+          type: "string",
+          description: "图表标题，用于卡片顶部展示"
+        },
+        description: {
+          type: "string",
+          description: "图表描述，简要说明图表内容"
+        },
+        summary: {
+          type: "string",
+          description: "数据分析总结，将显示在图表下方，用于解读数据和提供建议"
+        }
+      },
+      required: ["option"]
+    }
+  }
+};
+
 /**
  * 所有工具的合并注册表
  * 主页面可以使用此对象访问所有工具
@@ -56,12 +86,13 @@ export const allTools = {
   ...incomeExpenseTools,
   ...financeTools,
   ...assetAllocationTools,
+  ...echartsTools,
 };
 
 /**
  * 获取指定模块的工具
  */
-export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance' | 'assetAllocation') {
+export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance' | 'assetAllocation' | 'echarts') {
   switch (module) {
     case 'creditCard':
       return creditCardTools;
@@ -71,6 +102,8 @@ export function getModuleTools(module: 'creditCard' | 'incomeExpense' | 'finance
       return financeTools;
     case 'assetAllocation':
       return assetAllocationTools;
+    case 'echarts':
+      return echartsTools;
     default:
       return {};
   }

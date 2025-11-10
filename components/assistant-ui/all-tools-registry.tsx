@@ -10,6 +10,8 @@ import { IncomeExpenseTool } from "@/app/pmb-income-expense/tool-income-expense"
 import { IncomeExpenseToolUI } from "@/app/pmb-income-expense/component-income-expense";
 import { AssetAllocationTool } from "@/app/pmb-asset-allocation/tool-asset-allocation";
 import { AssetAllocationToolUI } from "@/app/pmb-asset-allocation/component-asset-allocation";
+import { EChartsDisplayTool } from "@/app/pmb-echarts/tool-echarts-display";
+import { EChartsDisplayToolUI } from "@/app/pmb-echarts/component-echarts-display";
 
 export const AllToolsRegistry = () => {
   return (
@@ -18,10 +20,12 @@ export const AllToolsRegistry = () => {
       <BillQueryTool />
       <IncomeExpenseTool />
       <AssetAllocationTool />
+      <EChartsDisplayTool />
       {/* 注册所有工具 UI */}
       <BillQueryToolUI />
       <IncomeExpenseToolUI />
       <AssetAllocationToolUI />
+      <EChartsDisplayToolUI />
     </>
   );
 };
