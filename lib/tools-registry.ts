@@ -29,9 +29,23 @@ export const incomeExpenseTools = {
   }
 };
 
-// 理财模块工具（当前为空，预留扩展）
+// 理财模块工具
 export const financeTools = {
-  // 未来可以在这里添加理财相关的工具
+  recommendFinanceProducts: {
+    name: "推荐理财产品",
+    description: "推荐理财产品。根据用户的投资期限（随时要用、放1-6个月、放6个月以上）推荐合适的理财产品",
+    parameters: {
+      type: "object",
+      properties: {
+        period: {
+          type: "string",
+          enum: ["anytime", "short", "long"],
+          description: "投资期限：anytime-随时要用，short-放1-6个月，long-放6个月以上"
+        }
+      },
+      required: []
+    }
+  }
 };
 
 // 资产配置模块工具

@@ -1,0 +1,218 @@
+{
+  "periods": [
+    {
+      "id": "anytime",
+      "label": "随时要用",
+      "duration": "活期",
+      "rate": 1.37,
+      "rateLabel": "1.37%",
+      "description": "平均年化",
+      "risk": "低风险",
+      "strategy": "主投货币基金",
+      "features": ["随存随取", "T+0赎回", "流动性强"]
+    },
+    {
+      "id": "short",
+      "label": "放1-6个月",
+      "duration": "1-6个月",
+      "rate": 2.75,
+      "rateLabel": "2.75%",
+      "description": "平均年化",
+      "risk": "中低风险",
+      "strategy": "主投固收资产",
+      "features": ["期限灵活", "收益稳健", "相对安全"]
+    },
+    {
+      "id": "long",
+      "label": "放6个月以上",
+      "duration": "6个月以上",
+      "rate": 2.82,
+      "rateLabel": "2.82%",
+      "description": "平均年化",
+      "risk": "中风险",
+      "strategy": "多元化配置",
+      "features": ["收益较高", "长期持有", "分散风险"]
+    }
+  ],
+  "products": {
+    "anytime": [
+      {
+        "id": "product_1",
+        "name": "余额宝",
+        "bank": "天弘基金",
+        "type": "货币基金",
+        "rate": 1.52,
+        "rateLabel": "1.52%",
+        "riskLevel": "低风险",
+        "minAmount": 0.01,
+        "features": ["随存随取", "每日结算"],
+        "historicalReturn": "近1年收益表现稳健"
+      },
+      {
+        "id": "product_2",
+        "name": "零钱通",
+        "bank": "易方达基金",
+        "type": "货币基金",
+        "rate": 1.48,
+        "rateLabel": "1.48%",
+        "riskLevel": "低风险",
+        "minAmount": 0.01,
+        "features": ["T+0赎回", "微信直连"],
+        "historicalReturn": "历史收益稳定"
+      },
+      {
+        "id": "product_3",
+        "name": "活期宝",
+        "bank": "汇添富基金",
+        "type": "货币基金",
+        "rate": 1.45,
+        "rateLabel": "1.45%",
+        "riskLevel": "低风险",
+        "minAmount": 100,
+        "features": ["快速赎回", "收益日结"],
+        "historicalReturn": "长期表现优秀"
+      },
+      {
+        "id": "product_4",
+        "name": "招商银行日日盈",
+        "bank": "招商银行",
+        "type": "理财产品",
+        "rate": 1.42,
+        "rateLabel": "1.42%",
+        "riskLevel": "低风险",
+        "minAmount": 1,
+        "features": ["银行信用", "灵活支取"],
+        "historicalReturn": "银行背书，安全性高"
+      }
+    ],
+    "short": [
+      {
+        "id": "product_5",
+        "name": "稳健理财90天",
+        "bank": "工商银行",
+        "type": "固定期限",
+        "rate": 2.95,
+        "rateLabel": "2.95%",
+        "riskLevel": "中低风险",
+        "minAmount": 10000,
+        "duration": "90天",
+        "features": ["固收资产", "到期兑付"],
+        "historicalReturn": "历史100%兑付"
+      },
+      {
+        "id": "product_6",
+        "name": "安心增益180天",
+        "bank": "建设银行",
+        "type": "固定期限",
+        "rate": 2.88,
+        "rateLabel": "2.88%",
+        "riskLevel": "中低风险",
+        "minAmount": 50000,
+        "duration": "180天",
+        "features": ["国有银行", "保本保息"],
+        "historicalReturn": "收益表现优秀"
+      },
+      {
+        "id": "product_7",
+        "name": "稳健增利120天",
+        "bank": "农业银行",
+        "type": "固定期限",
+        "rate": 2.78,
+        "rateLabel": "2.78%",
+        "riskLevel": "中低风险",
+        "minAmount": 20000,
+        "duration": "120天",
+        "features": ["定期理财", "收益稳定"],
+        "historicalReturn": "近年收益稳健"
+      },
+      {
+        "id": "product_8",
+        "name": "惠盈理财90天",
+        "bank": "中国银行",
+        "type": "固定期限",
+        "rate": 2.72,
+        "rateLabel": "2.72%",
+        "riskLevel": "中低风险",
+        "minAmount": 10000,
+        "duration": "90天",
+        "features": ["短期理财", "灵活配置"],
+        "historicalReturn": "历史收益良好"
+      }
+    ],
+    "long": [
+      {
+        "id": "product_9",
+        "name": "长赢理财365天",
+        "bank": "招商银行",
+        "type": "固定期限",
+        "rate": 3.15,
+        "rateLabel": "3.15%",
+        "riskLevel": "中风险",
+        "minAmount": 50000,
+        "duration": "365天",
+        "features": ["长期持有", "收益更高"],
+        "historicalReturn": "5年平均收益3.2%"
+      },
+      {
+        "id": "product_10",
+        "name": "鑫享财富360天",
+        "bank": "中信银行",
+        "type": "固定期限",
+        "rate": 3.08,
+        "rateLabel": "3.08%",
+        "riskLevel": "中风险",
+        "minAmount": 100000,
+        "duration": "360天",
+        "features": ["优质资产", "专业管理"],
+        "historicalReturn": "历史年化收益3.1%"
+      },
+      {
+        "id": "product_11",
+        "name": "智选理财270天",
+        "bank": "平安银行",
+        "type": "固定期限",
+        "rate": 2.95,
+        "rateLabel": "2.95%",
+        "riskLevel": "中风险",
+        "minAmount": 30000,
+        "duration": "270天",
+        "features": ["智能配置", "风险分散"],
+        "historicalReturn": "近3年收益稳定增长"
+      },
+      {
+        "id": "product_12",
+        "name": "稳盈增值180天",
+        "bank": "光大银行",
+        "type": "固定期限",
+        "rate": 2.88,
+        "rateLabel": "2.88%",
+        "riskLevel": "中风险",
+        "minAmount": 20000,
+        "duration": "180天",
+        "features": ["稳健配置", "按期付息"],
+        "historicalReturn": "历史收益表现优秀"
+      }
+    ]
+  },
+  "recommendations": {
+    "anytime": {
+      "title": "活期理财推荐",
+      "subtitle": "从6181只理财中优选",
+      "reason": "对于随时可能使用的资金，小蓝慧选时会关注：\n· 看投资期限：优选活期产品，随存随取\n· 看风险策略：主投货币基金，相对稳健\n· 看收益表现：优选历史收益表现较好的产品",
+      "totalProducts": 6181
+    },
+    "short": {
+      "title": "短期理财推荐",
+      "subtitle": "从6181只理财中优选",
+      "reason": "对于短期不用的资金，小蓝慧选时会关注：\n· 看投资期限：优选6个月及以内的理财\n· 看风险策略：主投固收资产，相对稳健\n· 看收益表现：优选历史收益表现较好的产品",
+      "totalProducts": 6181
+    },
+    "long": {
+      "title": "长期理财推荐",
+      "subtitle": "从6181只理财中优选",
+      "reason": "对于长期不用的资金，小蓝慧选时会关注：\n· 看投资期限：优选6个月以上的理财\n· 看风险策略：多元化配置，分散风险\n· 看收益表现：优选历史收益表现优秀的产品",
+      "totalProducts": 6181
+    }
+  }
+}
+

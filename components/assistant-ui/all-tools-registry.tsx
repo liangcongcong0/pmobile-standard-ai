@@ -12,6 +12,8 @@ import { AssetAllocationTool } from "@/app/pmb-asset-allocation/tool-asset-alloc
 import { AssetAllocationToolUI } from "@/app/pmb-asset-allocation/component-asset-allocation";
 import { EChartsDisplayTool } from "@/app/pmb-echarts/tool-echarts-display";
 import { EChartsDisplayToolUI } from "@/app/pmb-echarts/component-echarts-display";
+import { FinanceRecommendationTool } from "@/app/pmb-finance/tool-finance-recommendation";
+import { FinanceRecommendationToolUI } from "@/app/pmb-finance/component-finance-recommendation";
 
 export const AllToolsRegistry = () => {
   return (
@@ -21,11 +23,13 @@ export const AllToolsRegistry = () => {
       <IncomeExpenseTool />
       <AssetAllocationTool />
       <EChartsDisplayTool />
+      <FinanceRecommendationTool />
       {/* 注册所有工具 UI */}
       <BillQueryToolUI />
       <IncomeExpenseToolUI />
       <AssetAllocationToolUI />
       <EChartsDisplayToolUI />
+      <FinanceRecommendationToolUI />
     </>
   );
 };
