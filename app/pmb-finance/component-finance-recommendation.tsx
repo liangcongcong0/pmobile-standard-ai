@@ -202,8 +202,14 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
   // 处理点击更多产品 - 跳转到理财产品页面
   const handleMoreProducts = () => {
     // TODO: 后续添加对应逻辑
-    alert('跳转理财产品页面');
-    router.push('/pmb-finance');
+    // alert('跳转理财产品页面');
+    window.AIJSBridge.call('AIOpenStageHandler', { action: 'openStage',stageName:'main.financeAllSearch' })
+      .then(response => {
+          log('成功: ' + JSON.stringify(response));
+      })
+      .catch(error => {
+          log('错误: ' + error);
+      });
   };
 
   return (

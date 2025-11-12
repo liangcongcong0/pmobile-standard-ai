@@ -101,7 +101,14 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
   const [showAll, setShowAll] = useState(false); // 是否展示全部
 
   const handleRepay = () => {
-    alert("手机银行信用卡还款页面");
+    // alert("手机银行信用卡还款页面");
+    window.AIJSBridge.call('AIOpenStageHandler', { action: 'openStage',stageName:'main.billRepaymentResult' })
+      .then(response => {
+          log('成功: ' + JSON.stringify(response));
+      })
+      .catch(error => {
+          log('错误: ' + error);
+      });
   };
 
   // 格式化日期显示（完整版，用于交易日期）
