@@ -210,7 +210,7 @@ const Composer: FC = () => {
         <div className="aui-composer-input-wrapper flex items-center gap-2 px-2 py-2 md:px-3 md:py-2.5">
           <ComposerAddAttachment />
           <ComposerPrimitive.Input
-            placeholder="Send a message..."
+            placeholder="发送消息"
             className="aui-composer-input flex-1 resize-none bg-transparent text-base outline-none placeholder:text-muted-foreground focus:outline-primary min-h-[40px] max-h-32 py-2 md:min-h-[44px]"
             rows={1}
             autoFocus

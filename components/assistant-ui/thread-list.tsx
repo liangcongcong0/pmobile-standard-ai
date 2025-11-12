@@ -27,7 +27,7 @@ const ThreadListNew: FC = () => {
         variant="ghost"
       >
         <PlusIcon />
-        New Thread
+        新对话
       </Button>
     </ThreadListPrimitive.New>
   );
