@@ -10,6 +10,7 @@ import { AppLayout } from "@/components/assistant-ui/app-layout";
 import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { allTools } from "@/lib/tools-registry";
 import { MainConfig } from "@/app/main-config";
+import "@/lib/assistantcloud-sanitize";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
