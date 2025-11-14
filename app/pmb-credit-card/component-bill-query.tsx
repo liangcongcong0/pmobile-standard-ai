@@ -1,10 +1,11 @@
 "use client";
 
 import { makeAssistantToolUI } from "@assistant-ui/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Calendar, CreditCard, FileText, Wallet, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 
 type BillQueryArgs = {
   confirm?: boolean;
@@ -61,15 +62,22 @@ export const BillQueryToolUI = makeAssistantToolUI<BillQueryArgs, BillQueryResul
     console.log("[BillQueryToolUI] result:", result);
     console.log("[BillQueryToolUI] result type:", typeof result);
     console.log("[BillQueryToolUI] result keys:", result ? Object.keys(result) : "null");
-    
+
+    // 当工具首次成功返回结果时，重置推荐问题点击状态
+    useEffect(() => {
+      if (result) {
+        resetRelatedQuestionsState();
+      }
+    }, [result]);
+
     // 加载状态
     if (status.type === "running") {
       return (
         <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 p-4">
-          <div 
-            className="h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" 
-            style={{ 
-              borderColor: '#9A86FC transparent transparent transparent' 
+          <div
+            className="h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
+            style={{
+              borderColor: '#9A86FC transparent transparent transparent'
             }}
           />
           <span className="text-sm text-muted-foreground">正在查询账单信息...</span>
@@ -91,7 +99,18 @@ export const BillQueryToolUI = makeAssistantToolUI<BillQueryArgs, BillQueryResul
       return null;
     }
 
-    return <BillCard data={result} />;
+    return (
+      <>
+        <BillCard data={result} />
+        <RelatedQuestions
+          questions={[
+            "最低还款额是多少？",
+            "如何查询积分？",
+            "信用卡额度如何提升？"
+          ]}
+        />
+      </>
+    );
   },
 });
 
@@ -102,12 +121,12 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
 
   const handleRepay = () => {
     // alert("手机银行信用卡还款页面");
-    window.AIJSBridge.call('AIOpenStageHandler', { action: 'openStage',stageName:'main.billRepaymentResult' })
-      .then(response => {
-          log('成功: ' + JSON.stringify(response));
+    (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: 'main.billRepaymentResult' })
+      .then((response: any) => {
+        console.log('成功: ' + JSON.stringify(response));
       })
-      .catch(error => {
-          log('错误: ' + error);
+      .catch((error: any) => {
+        console.log('错误: ' + error);
       });
   };
 
@@ -117,17 +136,17 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
     const day = date.getDate();
-    
+
     // 判断是否是今年
     const today = new Date();
     const isCurrentYear = year === today.getFullYear();
-    
+
     // 判断是今天、昨天还是其他
     const todayStr = today.toISOString().split('T')[0];
     const yesterdayDate = new Date(today);
     yesterdayDate.setDate(yesterdayDate.getDate() - 1);
     const yesterdayStr = yesterdayDate.toISOString().split('T')[0];
-    
+
     if (dateStr === todayStr) {
       return `今天 ${month}月${day}日`;
     } else if (dateStr === yesterdayStr) {
@@ -159,14 +178,14 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
   };
 
   const displayData = getDisplayData();
-  const hasMore = viewMode === "type" 
+  const hasMore = viewMode === "type"
     ? currentBillData.transactionsByType.length > 3
     : currentBillData.transactionsByDate.length > 3;
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       {/* 卡片头部 */}
-      <div 
+      <div
         className="border-b border-border px-4 py-3"
         style={{
           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.1) 0%, rgba(84, 101, 250, 0.1) 100%)'
@@ -215,7 +234,7 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
       </div>
 
       {/* 账单概览 */}
-      <div 
+      <div
         className="border-b border-border p-4"
         style={{
           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.08) 0%, rgba(84, 101, 250, 0.08) 100%)'
@@ -226,7 +245,7 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
             <p className="text-xs text-muted-foreground">
               {activeTab === "issued" ? "应还金额" : "当前消费"}
             </p>
-            <p 
+            <p
               className="mt-1 text-3xl font-bold"
               style={{
                 background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)',
@@ -296,7 +315,7 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div 
+                    <div
                       className="flex h-10 w-10 items-center justify-center rounded-full"
                       style={{
                         background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.15) 0%, rgba(84, 101, 250, 0.15) 100%)'
@@ -326,60 +345,60 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
         <div className="p-4">
           <div className="space-y-3">
             {displayData.map((dayData: any, index: number) => (
-            <div
-              key={`${dayData.date}-${index}`}
-              className="rounded-lg border border-border bg-muted/30 p-3"
-            >
-              {/* 日期标题 */}
-              <div className="mb-3 flex items-center justify-between pb-2 border-b border-border/50">
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4" style={{ color: '#5465FA' }} />
-                  <span className="text-sm font-medium text-foreground">
-                    {formatDate(dayData.date)}
+              <div
+                key={`${dayData.date}-${index}`}
+                className="rounded-lg border border-border bg-muted/30 p-3"
+              >
+                {/* 日期标题 */}
+                <div className="mb-3 flex items-center justify-between pb-2 border-b border-border/50">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" style={{ color: '#5465FA' }} />
+                    <span className="text-sm font-medium text-foreground">
+                      {formatDate(dayData.date)}
+                    </span>
+                  </div>
+                  <span className="text-sm font-semibold text-foreground">
+                    ¥{dayData.totalAmount.toFixed(2)}
                   </span>
                 </div>
-                <span className="text-sm font-semibold text-foreground">
-                  ¥{dayData.totalAmount.toFixed(2)}
-                </span>
-              </div>
 
-              {/* 该日期的交易列表 */}
-              <div className="space-y-2">
-                {dayData.transactions.map((transaction: any) => (
-                  <div
-                    key={transaction.id}
-                    className="flex items-center justify-between py-2"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="flex h-8 w-8 items-center justify-center rounded-full"
-                        style={{
-                          background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.15) 0%, rgba(84, 101, 250, 0.15) 100%)'
-                        }}
-                      >
-                        <FileText className="h-4 w-4" style={{ color: '#5465FA' }} />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-foreground">
-                          {transaction.merchant}
-                        </p>
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <span>{transaction.time}</span>
-                          <span>·</span>
-                          <span>{transaction.type}</span>
+                {/* 该日期的交易列表 */}
+                <div className="space-y-2">
+                  {dayData.transactions.map((transaction: any) => (
+                    <div
+                      key={transaction.id}
+                      className="flex items-center justify-between py-2"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="flex h-8 w-8 items-center justify-center rounded-full"
+                          style={{
+                            background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.15) 0%, rgba(84, 101, 250, 0.15) 100%)'
+                          }}
+                        >
+                          <FileText className="h-4 w-4" style={{ color: '#5465FA' }} />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-foreground">
+                            {transaction.merchant}
+                          </p>
+                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <span>{transaction.time}</span>
+                            <span>·</span>
+                            <span>{transaction.type}</span>
+                          </div>
                         </div>
                       </div>
+                      <div className="text-right">
+                        <p className="text-base font-semibold text-foreground">
+                          ¥{transaction.amount.toFixed(2)}
+                        </p>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="text-base font-semibold text-foreground">
-                        ¥{transaction.amount.toFixed(2)}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
           </div>
         </div>
       )}
@@ -417,4 +436,6 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
     </div>
   );
 };
+
+
 

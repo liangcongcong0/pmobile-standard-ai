@@ -1,7 +1,8 @@
 "use client";
 
 import { makeAssistantToolUI } from "@assistant-ui/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -54,6 +55,13 @@ export const IncomeExpenseToolUI = makeAssistantToolUI<IncomeExpenseArgs, Income
     console.log("[IncomeExpenseToolUI] status:", status);
     console.log("[IncomeExpenseToolUI] result:", result);
 
+    // 当工具首次成功返回结果时，重置推荐问题点击状态
+    useEffect(() => {
+      if (result) {
+        resetRelatedQuestionsState();
+      }
+    }, [result]);
+
     // 加载状态
     if (status.type === "running") {
       return (
@@ -83,7 +91,18 @@ export const IncomeExpenseToolUI = makeAssistantToolUI<IncomeExpenseArgs, Income
       return null;
     }
 
-    return <IncomeExpenseCard data={result} />;
+    return (
+      <>
+        <IncomeExpenseCard data={result} />
+        <RelatedQuestions 
+          questions={[
+            "如何优化收支结构？",
+            "如何制定预算计划？",
+            "如何提高储蓄率？"
+          ]}
+        />
+      </>
+    );
   },
 });
 
@@ -477,6 +496,7 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
           )}
         </div>
       </CardContent>
+
     </Card>
   );
 };

@@ -1,11 +1,10 @@
 "use client";
 
 import { makeAssistantToolUI, useThreadRuntime } from "@assistant-ui/react";
-import { useState } from "react";
+import { useEffect } from "react";
 import { TrendingUp, Shield, Clock, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
+import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 
 type FinanceRecommendationArgs = {
   period?: string;
@@ -66,15 +65,15 @@ export const FinanceRecommendationToolUI = makeAssistantToolUI<FinanceRecommenda
     console.log("[FinanceRecommendationToolUI] args:", args);
     console.log("[FinanceRecommendationToolUI] status:", status);
     console.log("[FinanceRecommendationToolUI] result:", result);
-    
+
     // 加载状态
     if (status.type === "running") {
       return (
         <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/50 p-4">
-          <div 
-            className="h-4 w-4 animate-spin rounded-full border-2 border-t-transparent" 
-            style={{ 
-              borderColor: '#9A86FC transparent transparent transparent' 
+          <div
+            className="h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
+            style={{
+              borderColor: '#9A86FC transparent transparent transparent'
             }}
           />
           <span className="text-sm text-muted-foreground">正在为您匹配理财产品...</span>
@@ -96,9 +95,21 @@ export const FinanceRecommendationToolUI = makeAssistantToolUI<FinanceRecommenda
       return null;
     }
 
-    // 如果有选择的期限，显示产品列表
+    // 如果有选择的期限，显示产品列表和关联问题
     if (result.selectedPeriod) {
-      return <ProductListCard data={result} />;
+      return (
+        <>
+          <ProductListCard data={result} />
+          <RelatedQuestions
+            questions={[
+              "如何选择理财产品？",
+              "理财产品的风险如何评估？",
+              "如何比较不同理财产品？",
+              "理财产品收益如何计算？"
+            ]}
+          />
+        </>
+      );
     }
 
     // 否则显示期限选择
@@ -120,7 +131,7 @@ const PeriodSelectionCard = ({ data }: { data: FinanceRecommendationResult }) =>
     };
 
     const message = messages[period.id] || `选择${period.label}`;
-    
+
     // 发送用户消息到聊天
     runtime.append({
       role: "user",
@@ -131,7 +142,7 @@ const PeriodSelectionCard = ({ data }: { data: FinanceRecommendationResult }) =>
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       {/* 卡片头部 */}
-      <div 
+      <div
         className="border-b border-border px-4 py-3"
         style={{
           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.1) 0%, rgba(84, 101, 250, 0.1) 100%)'
@@ -162,7 +173,7 @@ const PeriodSelectionCard = ({ data }: { data: FinanceRecommendationResult }) =>
             >
               <div className="text-center">
                 <p className="text-sm text-muted-foreground mb-2">{period.label}</p>
-                <p 
+                <p
                   className="text-2xl font-bold mb-1"
                   style={{
                     background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)',
@@ -186,9 +197,11 @@ const PeriodSelectionCard = ({ data }: { data: FinanceRecommendationResult }) =>
 
 // 产品列表卡片
 const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
-  const [showAll, setShowAll] = useState(false);
-  const router = useRouter();
-  
+  // 当工具首次成功返回结果时，重置推荐问题点击状态
+  useEffect(() => {
+    resetRelatedQuestionsState();
+  }, []);
+
   // 获取选中期限的产品和推荐信息
   const selectedPeriod = data.selectedPeriod as 'anytime' | 'short' | 'long';
   const products = data.products[selectedPeriod];
@@ -196,26 +209,19 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
   const periodInfo = data.periods.find(p => p.id === selectedPeriod);
 
   // 控制显示的产品数量
-  const displayProducts = showAll ? products : products.slice(0, 3);
+  const displayProducts = products.slice(0, 3);
   const hasMore = products.length > 3;
 
   // 处理点击更多产品 - 跳转到理财产品页面
   const handleMoreProducts = () => {
     // TODO: 后续添加对应逻辑
-    // alert('跳转理财产品页面');
-    window.AIJSBridge.call('AIOpenStageHandler', { action: 'openStage',stageName:'main.financeAllSearch' })
-      .then(response => {
-          log('成功: ' + JSON.stringify(response));
-      })
-      .catch(error => {
-          log('错误: ' + error);
-      });
+    alert('跳转理财产品页面');
   };
 
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       {/* 卡片头部 */}
-      <div 
+      <div
         className="border-b border-border px-4 py-3"
         style={{
           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.1) 0%, rgba(84, 101, 250, 0.1) 100%)'
@@ -232,7 +238,7 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
 
       {/* 推荐理由 */}
       {periodInfo && (
-        <div 
+        <div
           className="border-b border-border p-4"
           style={{
             background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.05) 0%, rgba(84, 101, 250, 0.05) 100%)'
@@ -241,7 +247,7 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-foreground">已选择：{periodInfo.label}</span>
-              <span 
+              <span
                 className="text-lg font-bold"
                 style={{
                   background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)',
@@ -276,7 +282,7 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
                   <p className="mt-1 text-xs text-muted-foreground">{product.bank} · {product.type}</p>
                 </div>
                 <div className="text-right">
-                  <p 
+                  <p
                     className="text-2xl font-bold"
                     style={{
                       background: 'linear-gradient(148deg, #9A86FC 0%, #5465FA 100%)',
@@ -345,7 +351,6 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
           </Button>
         </div>
       )}
-
     </div>
   );
 };
