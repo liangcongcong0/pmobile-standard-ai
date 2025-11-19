@@ -50,9 +50,9 @@
       },
       {
         "id": "product_2",
-        "name": "零钱通",
-        "bank": "易方达基金",
-        "type": "货币基金",
+        "name": "光银现金A",
+        "bank": "光大银行",
+        "type": "现金存款",
         "rate": 1.48,
         "rateLabel": "1.48%",
         "riskLevel": "低风险",
@@ -73,8 +73,8 @@
         "historicalReturn": "长期表现优秀"
       },
       {
-        "id": "EB4395",
-        "name": "光银现金A",
+        "id": "EW0615",
+        "name": "阳光金天天盈2号",
         "bank": "光大银行",
         "type": "理财产品",
         "rate": 1.42,
@@ -100,8 +100,8 @@
         "historicalReturn": "历史100%兑付"
       },
       {
-        "id": "product_6",
-        "name": "安心增益180天",
+        "id": "EW5083",
+        "name": "阳光橙慧盈日开1号",
         "bank": "光大银行",
         "type": "固定期限",
         "rate": 2.88,
@@ -113,8 +113,8 @@
         "historicalReturn": "收益表现优秀"
       },
       {
-        "id": "product_7",
-        "name": "稳健增利120天",
+        "id": "EB1606",
+        "name": "阳光橙优选配置",
         "bank": "光大银行",
         "type": "固定期限",
         "rate": 2.78,
@@ -126,8 +126,8 @@
         "historicalReturn": "近年收益稳健"
       },
       {
-        "id": "product_8",
-        "name": "惠盈理财90天",
+        "id": "EW0032",
+        "name": "阳光红300 红利增强",
         "bank": "中国银行",
         "type": "固定期限",
         "rate": 2.72,
@@ -167,8 +167,8 @@
         "historicalReturn": "历史年化收益3.1%"
       },
       {
-        "id": "EW315B",
-        "name": "光大理财阳光碧乐活 149 号",
+        "id": "EW4021",
+        "name": "阳光碧乐活 149 号",
         "bank": "光大银行",
         "type": "固定期限",
         "rate": 2.95,
@@ -180,15 +180,15 @@
         "historicalReturn": "近3年收益稳定增长"
       },
       {
-        "id": "product_12",
-        "name": "稳盈增值180天",
+        "id": "EW3200",
+        "name": "阳光金增利稳健天天购定制3号",
         "bank": "光大银行",
         "type": "固定期限",
         "rate": 2.88,
         "rateLabel": "2.88%",
         "riskLevel": "中风险",
         "minAmount": 20000,
-        "duration": "180天",
+        "duration": "一年期",
         "features": ["稳健配置", "按期付息"],
         "historicalReturn": "历史收益表现优秀"
       }

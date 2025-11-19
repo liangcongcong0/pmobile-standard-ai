@@ -58,13 +58,14 @@ function FinanceThreadWrapper() {
 
     const getFinanceName = async () => {
       try {
-        const financeName = await (window as any).AIJSBridge?.call(
+        const resp = await (window as any).AIJSBridge?.call(
           "AIOpenStageHandler",
           {
             action: "sessionGetString",
             key: "financeName",
           }
         );
+        const financeName = resp?.data;
 
         // 只有在成功获取到有效的 financeName 时才自动发送消息
         if (financeName && typeof financeName === "string" && financeName.trim()) {
