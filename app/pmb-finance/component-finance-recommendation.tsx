@@ -214,8 +214,35 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
 
   // 处理点击更多产品 - 跳转到理财产品页面
   const handleMoreProducts = () => {
-    // TODO: 后续添加对应逻辑
-    alert('跳转理财产品页面');
+    (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: 'main.financeAllSearch' })
+      .then((response: any) => {
+        console.log('成功: ' + JSON.stringify(response));
+      })
+      .catch((error: any) => {
+        console.log('错误: ' + error);
+      });
+  };
+  const handleItemDetail = (product: Product) => () => {
+    (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: `main.financeDetail?product=${JSON.stringify(product)}` })
+      .then((response: any) => {
+        console.log('成功: ' + JSON.stringify(response));
+      })
+      .catch((error: any) => {
+        console.log('错误: ' + error);
+      });
+    // const productInfo = `
+    //   产品名称：${product.name}
+    //   发行银行：${product.bank}
+    //   产品类型：${product.type}
+    //   年化收益率：${product.rateLabel}
+    //   风险等级：${product.riskLevel}
+    //   起购金额：¥${product.minAmount}
+    //   ${product.duration ? `投资期限：${product.duration}` : ''}
+    //   产品特点：${product.features.join('、')}
+    //   历史表现：${product.historicalReturn}
+    // `.trim();
+
+    // alert(productInfo);
   };
 
   return (
@@ -274,6 +301,7 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
             <div
               key={product.id}
               className="rounded-lg border border-border bg-muted/30 p-4 transition-all hover:border-[#9A86FC] hover:shadow-sm"
+              onClick={handleItemDetail(product)}
             >
               {/* 产品头部 */}
               <div className="mb-3 flex items-start justify-between">
