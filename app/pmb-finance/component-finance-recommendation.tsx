@@ -223,26 +223,19 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
       });
   };
   const handleItemDetail = (product: Product) => () => {
-    (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: `main.financeDetail?product=${JSON.stringify(product)}` })
-      .then((response: any) => {
-        console.log('成功: ' + JSON.stringify(response));
-      })
-      .catch((error: any) => {
-        console.log('错误: ' + error);
-      });
-    // const productInfo = `
-    //   产品名称：${product.name}
-    //   发行银行：${product.bank}
-    //   产品类型：${product.type}
-    //   年化收益率：${product.rateLabel}
-    //   风险等级：${product.riskLevel}
-    //   起购金额：¥${product.minAmount}
-    //   ${product.duration ? `投资期限：${product.duration}` : ''}
-    //   产品特点：${product.features.join('、')}
-    //   历史表现：${product.historicalReturn}
-    // `.trim();
-
-    // alert(productInfo);
+   
+    (window as any).AIJSBridge?.call("AIOpenStageHandler", {
+      action: "sessionSetString",
+      key: "product",
+      value: JSON.stringify(product)
+    });
+    //   .then((response: any) => {
+    //     console.log(response);
+        (window as any).AIJSBridge?.call("AIOpenStageHandler", {
+          action: "openStage",
+          stageName: `main.financeDetail?product=${JSON.stringify(product)}`,
+        });
+    //   })
   };
 
   return (
