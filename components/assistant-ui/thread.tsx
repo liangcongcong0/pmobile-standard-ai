@@ -213,7 +213,6 @@ const Composer: FC = () => {
             placeholder="发送消息"
             className="aui-composer-input flex-1 resize-none bg-transparent text-base outline-none placeholder:text-muted-foreground focus:outline-primary min-h-[40px] max-h-32 py-2 md:min-h-[44px]"
             rows={1}
-            autoFocus
             aria-label="Message input"
           />
           <ComposerAction />
