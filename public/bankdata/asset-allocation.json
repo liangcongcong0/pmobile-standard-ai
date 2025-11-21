@@ -1,70 +1,62 @@
 {
-  "totalAssets": 120000,
-  "liquidAssets": {
-    "name": "活钱资产",
-    "iconColor": "#FF4444",
-    "currentAmount": 48000,
-    "currentPercentage": 40,
-    "targetAmount": 30000,
-    "targetPercentage": 25,
-    "status": "high",
-    "statusText": "偏高",
-    "actionType": "recommend",
-    "actionText": "推荐产品",
-    "description": "活钱资产用于日常消费,配比过高会错过高收益哦"
-  },
-  "stableAssets": {
-    "name": "稳健资产",
-    "iconColor": "#4A90E2",
-    "currentAmount": 60000,
-    "currentPercentage": 50,
-    "targetAmount": 48000,
-    "targetPercentage": 40,
-    "status": "high",
-    "statusText": "偏高",
-    "actionType": "view",
-    "actionText": "查看持仓",
-    "description": "稳健资产用于资产稳步增值,当前配比偏高,可以尝试转投更高收益的产品"
-  },
-  "aggressiveAssets": {
-    "name": "进取资产",
-    "iconColor": "#FF8C00",
-    "currentAmount": 12000,
-    "currentPercentage": 10,
-    "targetAmount": 42000,
-    "targetPercentage": 35,
-    "status": "low",
-    "statusText": "偏低",
-    "actionType": "recommend",
-    "actionText": "推荐产品",
-    "description": "进取资产用于资产快速增值,当前配置低于您能承受的风险,建议增加配比,提高资产增长速度"
-  },
-  "insuranceAssets": {
-    "name": "保障资产",
-    "iconColor": "#90EE90",
-    "items": [
-      {
-        "name": "重疾险",
-        "status": "covered",
-        "statusText": "已保障"
-      },
-      {
-        "name": "意外险",
-        "status": "covered",
-        "statusText": "已保障"
-      },
-      {
-        "name": "医疗险",
-        "status": "notCovered",
-        "statusText": "未保障"
-      },
-      {
-        "name": "储蓄险",
-        "status": "covered",
-        "statusText": "已保障"
-      }
-    ],
-    "description": "保障资产用于人生保障,建议全面配置,以应对生活中可能发生的困境"
+  "totalAmount": 1000000,
+  "date": "2024-11-20",
+  "productTypes": [
+    {
+      "name": "活期",
+      "percentage": 40,
+      "amount": 400000,
+      "color": "#4ADBB5"
+    },
+    {
+      "name": "定期",
+      "percentage": 20,
+      "amount": 200000,
+      "color": "#9CAEFF"
+    },
+    {
+      "name": "基金",
+      "percentage": 25,
+      "amount": 250000,
+      "color": "#FF9471"
+    },
+    {
+      "name": "保险",
+      "percentage": 15,
+      "amount": 150000,
+      "color": "#FFDA75"
+    }
+  ],
+  "assetAllocations": [
+    {
+      "name": "活钱",
+      "percentage": 40,
+      "amount": 400000,
+      "status": "偏高",
+      "color": "#4ADBB5"
+    },
+    {
+      "name": "稳健",
+      "percentage": 20,
+      "amount": 200000,
+      "status": "偏低",
+      "color": "#9CAEFF"
+    },
+    {
+      "name": "进取",
+      "percentage": 25,
+      "amount": 250000,
+      "status": "偏低",
+      "color": "#FF9471"
+    },
+    {
+      "name": "保障",
+      "percentage": 15,
+      "amount": 150000,
+      "color": "#FFDA75"
+    }
+  ],
+  "insurance": {
+    "count": 3
   }
 }
-

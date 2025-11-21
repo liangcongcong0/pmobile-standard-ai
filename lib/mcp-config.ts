@@ -40,7 +40,7 @@ export const MCPConfig = {
     },
     {
       name: "finance",
-      url: "https://hia.volcenginepaas.com/api/proxy/mcp?api_key=d4eiaiuvk7vukjla0t9g",
+      url: "https://hia.volcenginepaas.com/api/proxy/mcp?api_key=d4g0itn7vokmr9n2apf0",
       enabled: true,
     },
   ] as MCPServerConfig[],

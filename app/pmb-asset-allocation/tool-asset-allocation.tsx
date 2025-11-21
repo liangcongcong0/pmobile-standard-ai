@@ -3,58 +3,26 @@
 import { makeAssistantTool, tool } from "@assistant-ui/react";
 import { z } from "zod";
 
+type AssetCategory = {
+  name: string;
+  percentage: number;
+  amount: number;
+  status?: "偏高" | "偏低" | undefined;
+  color?: string;
+};
+
+type AssetInsurance = {
+  count: number;
+};
+
 // Mock API：模拟查询资产配置数据
 const mockQueryAssetAllocationAPI = async (): Promise<{
-  totalAssets: number;
-  liquidAssets: {
-    name: string;
-    iconColor: string;
-    currentAmount: number;
-    currentPercentage: number;
-    targetAmount: number;
-    targetPercentage: number;
-    status: "high" | "low" | "normal";
-    statusText: string;
-    actionType: "recommend" | "view";
-    actionText: string;
-    description: string;
-  };
-  stableAssets: {
-    name: string;
-    iconColor: string;
-    currentAmount: number;
-    currentPercentage: number;
-    targetAmount: number;
-    targetPercentage: number;
-    status: "high" | "low" | "normal";
-    statusText: string;
-    actionType: "recommend" | "view";
-    actionText: string;
-    description: string;
-  };
-  aggressiveAssets: {
-    name: string;
-    iconColor: string;
-    currentAmount: number;
-    currentPercentage: number;
-    targetAmount: number;
-    targetPercentage: number;
-    status: "high" | "low" | "normal";
-    statusText: string;
-    actionType: "recommend" | "view";
-    actionText: string;
-    description: string;
-  };
-  insuranceAssets: {
-    name: string;
-    iconColor: string;
-    items: Array<{
-      name: string;
-      status: "covered" | "notCovered";
-      statusText: string;
-    }>;
-    description: string;
-  };
+  totalAmount: number;
+  date: string;
+  productTypes: AssetCategory[];
+  assetAllocations: AssetCategory[];
+  insurance?: AssetInsurance;
+  riskWarning?: string;
 }> => {
   // 模拟网络延迟
   await new Promise((resolve) => setTimeout(resolve, 1000));
