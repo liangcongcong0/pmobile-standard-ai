@@ -34,6 +34,7 @@ export const resetRelatedQuestionsState = () => {
 interface RelatedQuestionsProps {
   questions: string[];
   title?: string;
+  isLoading?: boolean;
 }
 
 /**
@@ -48,9 +49,10 @@ interface RelatedQuestionsProps {
  * @param questions - 推荐问题列表
  * @param title - 标题，默认为"关联推荐"
  */
-export const RelatedQuestions = ({ 
-  questions, 
-  title = "关联推荐" 
+export const RelatedQuestions = ({
+  questions,
+  title = "关联推荐",
+  isLoading = false
 }: RelatedQuestionsProps) => {
   const runtime = useThreadRuntime();
   const message = useMessage();
@@ -70,7 +72,30 @@ export const RelatedQuestions = ({
 
   // 只在最后一条消息且未被点击时显示
   const isLast = message.isLast;
-  if (!isLast || hasBeenClicked || !questions || questions.length === 0) {
+  if (!isLast || hasBeenClicked) {
+    return null;
+  }
+
+  // 加载状态
+  if (isLoading) {
+    return (
+      <div className="mt-3 rounded-lg border border-border bg-background p-4">
+        <p className="mb-3 text-xs text-muted-foreground">{title}</p>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <div
+            className="h-3 w-3 animate-spin rounded-full border-2 border-t-transparent"
+            style={{
+              borderColor: '#9A86FC transparent transparent transparent'
+            }}
+          />
+          <span>正在生成推荐问题...</span>
+        </div>
+      </div>
+    );
+  }
+
+  // 没有问题时不显示
+  if (!questions || questions.length === 0) {
     return null;
   }
 

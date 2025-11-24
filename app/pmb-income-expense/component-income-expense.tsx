@@ -2,7 +2,7 @@
 
 import { makeAssistantToolUI } from "@assistant-ui/react";
 import { useState, useEffect } from "react";
-import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
+import { resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -91,18 +91,7 @@ export const IncomeExpenseToolUI = makeAssistantToolUI<IncomeExpenseArgs, Income
       return null;
     }
 
-    return (
-      <>
-        <IncomeExpenseCard data={result} />
-        <RelatedQuestions 
-          questions={[
-            "如何优化收支结构？",
-            "如何制定预算计划？",
-            "如何提高储蓄率？"
-          ]}
-        />
-      </>
-    );
+    return <IncomeExpenseCard data={result} />;
   },
 });
 
@@ -214,7 +203,7 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3 flex-1">
-                      <div 
+                      <div
                         className="size-10 rounded-full flex items-center justify-center"
                         style={{
                           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.15) 0%, rgba(84, 101, 250, 0.15) 100%)'
@@ -329,7 +318,7 @@ const IncomeExpenseCard = ({ data }: { data: IncomeExpenseResult }) => {
   return (
     <Card className="overflow-hidden border-border shadow-sm">
       {/* 卡片头部 */}
-      <CardHeader 
+      <CardHeader
         className="border-b border-border px-4 py-3"
         style={{
           background: 'linear-gradient(148deg, rgba(154, 134, 252, 0.1) 0%, rgba(84, 101, 250, 0.1) 100%)'

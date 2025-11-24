@@ -17,9 +17,11 @@ import {
   ErrorPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
+  useMessage,
 } from "@assistant-ui/react";
 
 import type { FC } from "react";
+import { useState, useEffect } from "react";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
 
@@ -32,6 +34,7 @@ import {
   ComposerAttachments,
   UserMessageAttachments,
 } from "@/components/assistant-ui/attachment";
+import { RelatedQuestions } from "@/components/assistant-ui/related-questions";
 
 import { cn } from "@/lib/utils";
 
@@ -174,7 +177,7 @@ const ThreadSuggestions: FC<{
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ delay: 0.05 * index }}
-          key={`suggested-action-${suggestedAction.title}-${index}`}
+          key={`suggested - action - ${suggestedAction.title} -${index} `}
           className="aui-thread-welcome-suggestion-display [&:nth-child(n+3)]:hidden @md:[&:nth-child(n+3)]:block"
         >
           <ThreadPrimitive.Suggestion
@@ -269,6 +272,69 @@ const MessageError: FC = () => {
 };
 
 const AssistantMessage: FC = () => {
+  const message = useMessage();
+  const [suggestedQuestions, setSuggestedQuestions] = useState<string[]>([]);
+  const [isLoadingQuestions, setIsLoadingQuestions] = useState(false);
+  const [hasLoadedQuestions, setHasLoadedQuestions] = useState(false);
+
+  // 获取推荐问题
+  const fetchSuggestedQuestions = async () => {
+    // 避免重复请求
+    if (hasLoadedQuestions || isLoadingQuestions) {
+      return;
+    }
+
+    setIsLoadingQuestions(true);
+    setHasLoadedQuestions(true);
+
+    try {
+      // 提取消息文本内容
+      let messageText = "";
+      if (message.content && Array.isArray(message.content)) {
+        messageText = message.content
+          .filter((part: any) => part.type === "text")
+          .map((part: any) => part.text)
+          .join("\n");
+      }
+
+      const response = await fetch('/api/suggest-questions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          lastAssistantMessage: messageText,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('获取推荐问题失败');
+      }
+
+      const data = await response.json();
+      setSuggestedQuestions(data.questions || []);
+    } catch (error) {
+      console.error('获取推荐问题失败:', error);
+      // 使用默认问题作为降级方案
+      setSuggestedQuestions([
+        "还有什么相关信息？",
+        "如何进行操作？",
+        "有什么注意事项？"
+      ]);
+    } finally {
+      setIsLoadingQuestions(false);
+    }
+  };
+
+  // 当消息状态变为完成时，获取推荐问题
+  useEffect(() => {
+    // 只在消息完成且为最后一条消息时获取推荐问题
+    if (message.status?.type === "complete" && message.isLast) {
+      fetchSuggestedQuestions();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [message.status?.type, message.isLast]);
+
   return (
     <MessagePrimitive.Root asChild>
       <div
@@ -288,6 +354,14 @@ const AssistantMessage: FC = () => {
         <div className="aui-assistant-message-footer mt-2 ml-2 flex">
           <BranchPicker />
           <AssistantActionBar />
+        </div>
+
+        {/* 添加推荐问题组件 */}
+        <div className="mx-2">
+          <RelatedQuestions
+            questions={suggestedQuestions}
+            isLoading={isLoadingQuestions}
+          />
         </div>
       </div>
     </MessagePrimitive.Root>

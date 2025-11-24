@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { Calendar, CreditCard, FileText, Wallet, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
+import { resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 
 type BillQueryArgs = {
   confirm?: boolean;
@@ -99,18 +99,7 @@ export const BillQueryToolUI = makeAssistantToolUI<BillQueryArgs, BillQueryResul
       return null;
     }
 
-    return (
-      <>
-        <BillCard data={result} />
-        <RelatedQuestions
-          questions={[
-            "最低还款额是多少？",
-            "如何查询积分？",
-            "信用卡额度如何提升？"
-          ]}
-        />
-      </>
-    );
+    return <BillCard data={result} />;
   },
 });
 
@@ -121,13 +110,13 @@ const BillCard = ({ data }: { data: BillQueryResult }) => {
 
   const handleRepay = () => {
     // alert(JSON.stringify(data));
-        (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: `main.billRepaymentResult?surPayedAmt=${data.issuedBills.totalAmount}` })
-          .then((response: any) => {
-            console.log('成功: ' + JSON.stringify(response));
-          })
-          .catch((error: any) => {
-            console.log('错误: ' + error);
-          });
+    (window as any).AIJSBridge?.call('AIOpenStageHandler', { action: 'openStage', stageName: `main.billRepaymentResult?surPayedAmt=${data.issuedBills.totalAmount}` })
+      .then((response: any) => {
+        console.log('成功: ' + JSON.stringify(response));
+      })
+      .catch((error: any) => {
+        console.log('错误: ' + error);
+      });
   };
 
   // 格式化日期显示（完整版，用于交易日期）

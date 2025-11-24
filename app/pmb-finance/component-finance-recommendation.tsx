@@ -4,7 +4,7 @@ import { makeAssistantToolUI, useThreadRuntime } from "@assistant-ui/react";
 import { useEffect } from "react";
 import { TrendingUp, Shield, Clock, ChevronRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { RelatedQuestions, resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
+import { resetRelatedQuestionsState } from "@/components/assistant-ui/related-questions";
 
 type FinanceRecommendationArgs = {
   period?: string;
@@ -95,21 +95,9 @@ export const FinanceRecommendationToolUI = makeAssistantToolUI<FinanceRecommenda
       return null;
     }
 
-    // 如果有选择的期限，显示产品列表和关联问题
+    // 如果有选择的期限，显示产品列表
     if (result.selectedPeriod) {
-      return (
-        <>
-          <ProductListCard data={result} />
-          <RelatedQuestions
-            questions={[
-              "如何选择理财产品？",
-              "理财产品的风险如何评估？",
-              "如何比较不同理财产品？",
-              "理财产品收益如何计算？"
-            ]}
-          />
-        </>
-      );
+      return <ProductListCard data={result} />;
     }
 
     // 否则显示期限选择
@@ -223,7 +211,7 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
       });
   };
   const handleItemDetail = (product: Product) => () => {
-   
+
     (window as any).AIJSBridge?.call("AIOpenStageHandler", {
       action: "sessionSetString",
       key: "product",
@@ -231,10 +219,10 @@ const ProductListCard = ({ data }: { data: FinanceRecommendationResult }) => {
     });
     //   .then((response: any) => {
     //     console.log(response);
-        (window as any).AIJSBridge?.call("AIOpenStageHandler", {
-          action: "openStage",
-          stageName: `main.financeDetail?product=${JSON.stringify(product)}`,
-        });
+    (window as any).AIJSBridge?.call("AIOpenStageHandler", {
+      action: "openStage",
+      stageName: `main.financeDetail?product=${JSON.stringify(product)}`,
+    });
     //   })
   };
 
