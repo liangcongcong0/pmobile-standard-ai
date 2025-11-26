@@ -29,16 +29,6 @@ mkdir -p production-deploy/api
 echo -e "${GREEN}步骤 2/6:${NC} 构建静态前端..."
 npm run build
 
-echo -e "${GREEN}步骤 3/6:${NC} 转换资源路径为相对路径..."
-cd out
-# 将所有HTML文件中的绝对路径转换为相对路径
-find . -name "*.html" -type f -exec sed -i '' 's|"/_next/|"./_next/|g' {} \;
-find . -name "*.html" -type f -exec sed -i '' "s|'/_next/|'./_next/|g" {} \;
-find . -name "*.js" -type f -exec sed -i '' 's|"/_next/static/|"./_next/static/|g' {} \;
-find . -name "*.html" -type f -exec sed -i '' 's|"/favicon.ico"|"./favicon.ico"|g' {} \;
-find . -name "*.html" -type f -exec sed -i '' 's|"/bankdata/|"./bankdata/|g' {} \;
-cd ..
-
 echo -e "${GREEN}步骤 4/6:${NC} 复制静态前端文件..."
 cp -r out/* production-deploy/frontend/
 

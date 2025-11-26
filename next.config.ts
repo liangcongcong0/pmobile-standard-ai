@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
 
   // 如果部署在子路径下（如 https://yourdomain.com/assistant），取消下面注释
   // basePath: "/assistant",
+  basePath: "/frontend",
 
   // 静态导出模式（生成 HTML 文件）
   output: "export",

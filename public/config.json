@@ -1,5 +1,5 @@
 {
-    "apiBaseUrl": "http://localhost:3001",
+    "apiBaseUrl": "",
     "version": "1.0.0",
-    "environment": "production"
+    "environment": "development"
 }

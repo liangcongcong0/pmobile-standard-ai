@@ -46,27 +46,27 @@ function getApiBaseUrl(): string {
 }
 
 // 初始化时使用同步方式，后续异步加载
+// 初始化时使用同步方式，后续异步加载
 export let API_BASE_URL = getApiBaseUrl();
+let isConfigLoaded = false;
 
 // 异步加载配置（仅在浏览器环境）
 if (typeof window !== 'undefined') {
     loadConfigFromFile().then(url => {
+        isConfigLoaded = true;
         if (url && url !== API_BASE_URL) {
             API_BASE_URL = url;
             cachedApiBaseUrl = url;
             console.log('[API Config] Loaded from config.json:', url);
         }
+        // 总是通知监听器，标志着配置加载完成
+        notifyListeners(API_BASE_URL);
     });
 }
 
-// API 端点
-export const API_ENDPOINTS = {
-    chat: `${API_BASE_URL}/api/chat`,
-    suggestQuestions: `${API_BASE_URL}/api/suggest-questions`,
-};
-
-// 导出便捷函数 - 支持动态获取
-export function getApiUrl(endpoint: keyof typeof API_ENDPOINTS): string {
+// 导出便捷函数 - 动态获取 API URL
+// 这个函数会优先使用 config.json 中加载的值，而不是构建时的值
+export function getApiUrl(endpoint: 'chat' | 'suggestQuestions'): string {
     const baseUrl = cachedApiBaseUrl || API_BASE_URL;
     return `${baseUrl}/api/${endpoint === 'chat' ? 'chat' : 'suggest-questions'}`;
 }
@@ -81,5 +81,28 @@ export function updateApiBaseUrl(newUrl: string): void {
             API_BASE_URL: newUrl,
         };
         console.log('[API Config] Updated API URL:', newUrl);
+        notifyListeners(newUrl);
     }
+}
+
+// 监听 API 地址变化
+type Listener = (newUrl: string) => void;
+const listeners: Listener[] = [];
+
+export function onApiUrlChange(listener: Listener): () => void {
+    listeners.push(listener);
+    // 如果配置已加载，立即回调
+    if (isConfigLoaded) {
+        listener(API_BASE_URL);
+    }
+    return () => {
+        const index = listeners.indexOf(listener);
+        if (index > -1) {
+            listeners.splice(index, 1);
+        }
+    };
+}
+
+function notifyListeners(url: string) {
+    listeners.forEach(listener => listener(url));
 }
