@@ -19,6 +19,7 @@
 
 # production
 /build
+production-deploy/
 
 # misc
 .DS_Store

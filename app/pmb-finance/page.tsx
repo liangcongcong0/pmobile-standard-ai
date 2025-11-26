@@ -11,6 +11,7 @@ import { AppLayout } from "@/components/assistant-ui/app-layout";
 import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { FinanceConfig } from "./config";
 import { allTools } from "@/lib/tools-registry";
+import { getApiUrl } from "@/lib/api-config";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -21,7 +22,7 @@ export default function FinancePage() {
   const runtime = useChatRuntime({
     cloud,
     transport: new AssistantChatTransport({
-      api: "/api/chat",
+      api: getApiUrl("chat"),
       body: {
         system: FinanceConfig.instruction,
         tools: allTools, // 使用所有工具，支持跨模块调用

@@ -10,6 +10,7 @@ import { AppLayout } from "@/components/assistant-ui/app-layout";
 import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { allTools } from "@/lib/tools-registry";
 import { MainConfig } from "@/app/main-config";
+import { getApiUrl } from "@/lib/api-config";
 import "@/lib/assistantcloud-sanitize";
 
 const cloud = new AssistantCloud({
@@ -21,7 +22,7 @@ export const Assistant = () => {
   const runtime = useChatRuntime({
     cloud,
     transport: new AssistantChatTransport({
-      api: "/api/chat", // API route
+      api: getApiUrl("chat"), // API route (configurable)
       body: {
         // 传递系统指令和所有工具到AI
         system: MainConfig.instruction,

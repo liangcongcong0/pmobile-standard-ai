@@ -7,6 +7,21 @@ import { frontendTools } from "@assistant-ui/react-ai-sdk";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { MCPConfig } from "@/lib/mcp-config";
 
+// CORS headers for cross-origin requests
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+// Handle CORS preflight
+export async function OPTIONS() {
+  return new Response(null, {
+    status: 204,
+    headers: corsHeaders,
+  });
+}
+
 export async function POST(req: Request) {
   const { messages, system, tools: frontendToolsData }: { messages: UIMessage[]; system?: string; tools?: unknown } = await req.json();
 
@@ -101,7 +116,12 @@ export async function POST(req: Request) {
       },
     });
 
-    return result.toUIMessageStreamResponse();
+    // Get the streaming response and add CORS headers
+    const response = result.toUIMessageStreamResponse();
+    Object.entries(corsHeaders).forEach(([key, value]) => {
+      response.headers.set(key, value);
+    });
+    return response;
   } catch (error: any) {
     // Close all clients on error
     await Promise.all(

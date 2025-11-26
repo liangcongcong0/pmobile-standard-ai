@@ -43,6 +43,11 @@ export const MCPConfig = {
       url: "https://hia.volcenginepaas.com/api/proxy/mcp?api_key=d4g0itn7vokmr9n2apf0",
       enabled: true,
     },
+    {
+      name: "ebank1",
+      url: "https://hia.volcenginepaas.com/api/proxy/mcp?api_key=d4im9jmvk7vukjlb36c0",
+      enabled: true,
+    },
   ] as MCPServerConfig[],
 };
 

@@ -1,6 +1,21 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText } from "ai";
 
+// CORS headers
+const corsHeaders = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+// Handle CORS preflight
+export async function OPTIONS() {
+    return new Response(null, {
+        status: 204,
+        headers: corsHeaders,
+    });
+}
+
 export async function POST(req: Request) {
     try {
         const {
@@ -25,7 +40,7 @@ export async function POST(req: Request) {
         });
 
         // 构建推荐问题生成提示词
-        const systemPrompt = `你是一个专业的手机银行智能助手。根据用户与AI的对话内容，生成3-5个用户可能感兴趣的后续问题。
+        const systemPrompt = `你是一个专业的手机银行智能助手。根据用户与AI的对话内容，生成3 - 5个用户可能感兴趣的后续问题。
 
 要求：
 1. 问题应该与当前对话主题紧密相关
@@ -36,7 +51,7 @@ export async function POST(req: Request) {
 6. 如果是工具调用场景，应基于工具返回的结果生成相关问题
 
 请直接返回JSON格式的问题列表，格式如下：
-{"questions": ["问题1", "问题2", "问题3"]}`;
+{ "questions": ["问题1", "问题2", "问题3"] } `;
 
         // 构建用户提示词
         let userPrompt = `最后的AI回复内容：
@@ -64,7 +79,7 @@ ${recentMessages.map((m: any) => `${m.role}: ${typeof m.content === 'string' ? m
         }
 
         userPrompt += `
-请基于以上信息，生成3-5个推荐问题。`;
+请基于以上信息，生成3 - 5个推荐问题。`;
 
         const result = await generateText({
             model: volcengineClient.chat(volcengineEndpointId),
@@ -103,7 +118,9 @@ ${recentMessages.map((m: any) => `${m.role}: ${typeof m.content === 'string' ? m
             questions = [...questions, ...defaults].slice(0, 5);
         }
 
-        return Response.json({ questions });
+        return Response.json({ questions }, {
+            headers: corsHeaders
+        });
     } catch (error: any) {
         console.error("生成推荐问题失败:", error);
 
@@ -112,10 +129,14 @@ ${recentMessages.map((m: any) => `${m.role}: ${typeof m.content === 'string' ? m
             const { toolName } = await req.json();
             return Response.json({
                 questions: getDefaultQuestions(toolName)
+            }, {
+                headers: corsHeaders
             });
         } catch {
             return Response.json({
                 questions: getDefaultQuestions()
+            }, {
+                headers: corsHeaders
             });
         }
     }

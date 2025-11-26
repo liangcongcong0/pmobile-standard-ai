@@ -35,6 +35,7 @@ import {
   UserMessageAttachments,
 } from "@/components/assistant-ui/attachment";
 import { RelatedQuestions } from "@/components/assistant-ui/related-questions";
+import { getApiUrl } from "@/lib/api-config";
 
 import { cn } from "@/lib/utils";
 
@@ -297,7 +298,7 @@ const AssistantMessage: FC = () => {
           .join("\n");
       }
 
-      const response = await fetch('/api/suggest-questions', {
+      const response = await fetch(getApiUrl("suggestQuestions"), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

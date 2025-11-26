@@ -10,6 +10,7 @@ import { AppLayout } from "@/components/assistant-ui/app-layout";
 import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { CreditCardConfig } from "./config";
 import { allTools } from "@/lib/tools-registry";
+import { getApiUrl } from "@/lib/api-config";
 
 const cloud = new AssistantCloud({
   baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
@@ -22,7 +23,7 @@ export default function CreditCardPage() {
     // 注意：当使用 cloud 时，仍需提供 transport 用于实际的 AI 调用
     // cloud 负责线程管理和持久化，transport 负责与 AI 模型通信
     transport: new AssistantChatTransport({
-      api: "/api/chat",
+      api: getApiUrl("chat"),
       body: {
         system: CreditCardConfig.instruction,
         tools: allTools, // 使用所有工具，支持跨模块调用
