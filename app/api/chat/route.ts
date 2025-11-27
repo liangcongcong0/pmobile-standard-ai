@@ -107,7 +107,7 @@ export async function POST(req: Request) {
       system,
       tools: Object.keys(allTools).length > 0 ? allTools : undefined,
       messages: convertToModelMessages(messages),
-      stopWhen: stepCountIs(5), // 允许最多 5 步：1步调用工具 + 4步生成响应
+      // stopWhen: stepCountIs(5), // 允许最多 5 步：1步调用工具 + 4步生成响应
       onFinish: async () => {
         // Close all MCP clients after the stream is finished
         await Promise.all(
