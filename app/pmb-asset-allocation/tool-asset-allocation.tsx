@@ -28,7 +28,7 @@ const mockQueryAssetAllocationAPI = async (): Promise<{
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
   // 从 JSON 文件读取 mock 数据
-  const response = await fetch("/bankdata/asset-allocation.json");
+  const response = await fetch("./bankdata/asset-allocation.json");
   if (!response.ok) {
     throw new Error("Failed to fetch asset allocation data");
   }

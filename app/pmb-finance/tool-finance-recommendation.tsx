@@ -9,7 +9,7 @@ const mockFinanceRecommendationAPI = async (period?: string): Promise<any> => {
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
   // 从 JSON 文件读取 mock 数据
-  const response = await fetch("/bankdata/finance-products.json");
+  const response = await fetch("./bankdata/finance-products.json");
   if (!response.ok) {
     throw new Error("Failed to fetch finance products data");
   }

@@ -68,7 +68,7 @@ const mockQueryBillAPI = async (): Promise<{
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
   // 从 JSON 文件读取 mock 数据
-  const response = await fetch("/bankdata/credit-card-bill.json");
+  const response = await fetch("./bankdata/credit-card-bill.json");
   if (!response.ok) {
     throw new Error("Failed to fetch credit card bill data");
   }
