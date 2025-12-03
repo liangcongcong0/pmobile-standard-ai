@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AssistantCloud, useThreadRuntime } from "@assistant-ui/react";
+import { useThreadRuntime } from "@assistant-ui/react";
 import {
   useChatRuntime,
   AssistantChatTransport,
@@ -12,11 +12,6 @@ import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { FinanceConfig } from "./config";
 import { allTools } from "@/lib/tools-registry";
 import { getApiUrl, onApiUrlChange } from "@/lib/api-config";
-
-const cloud = new AssistantCloud({
-  baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
-  anonymous: true,
-});
 
 export default function FinancePage() {
   const [apiUrl, setApiUrl] = useState<string | null>(null);
@@ -36,7 +31,6 @@ export default function FinancePage() {
 
 function FinancePageContent({ apiUrl }: { apiUrl: string }) {
   const runtime = useChatRuntime({
-    cloud,
     transport: new AssistantChatTransport({
       api: apiUrl,
       body: {

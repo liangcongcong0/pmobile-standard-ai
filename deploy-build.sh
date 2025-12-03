@@ -19,7 +19,7 @@ echo -e "${BLUE}========================================${NC}"
 echo ""
 
 # 获取 API 服务器地址（可选参数）
-API_BASE_URL=${1:-"http://localhost:3001"}
+API_BASE_URL=${1:-"https://ailocal.corp.powermobile.app:30244"}
 
 echo -e "${GREEN}步骤 1/6:${NC} 清理旧的部署文件..."
 rm -rf production-deploy

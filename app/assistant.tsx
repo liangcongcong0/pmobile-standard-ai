@@ -1,6 +1,5 @@
 "use client";
 
-import { AssistantCloud } from "@assistant-ui/react";
 import {
   useChatRuntime,
   AssistantChatTransport,
@@ -11,13 +10,9 @@ import { AllToolsRegistry } from "@/components/assistant-ui/all-tools-registry";
 import { allTools } from "@/lib/tools-registry";
 import { MainConfig } from "@/app/main-config";
 import { getApiUrl, onApiUrlChange } from "@/lib/api-config";
-import "@/lib/assistantcloud-sanitize";
 import { useState, useEffect } from "react";
 
-const cloud = new AssistantCloud({
-  baseUrl: process.env["NEXT_PUBLIC_ASSISTANT_BASE_URL"]!,
-  anonymous: true,
-});
+
 
 export const Assistant = () => {
   const [apiUrl, setApiUrl] = useState<string | null>(null);
@@ -37,7 +32,6 @@ export const Assistant = () => {
 
 const AssistantContent = ({ apiUrl }: { apiUrl: string }) => {
   const runtime = useChatRuntime({
-    cloud,
     transport: new AssistantChatTransport({
       api: apiUrl,
       body: {

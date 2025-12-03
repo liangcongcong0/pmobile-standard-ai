@@ -7,8 +7,6 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
 import { AppHeader, BreadcrumbItem } from "./app-header";
 import "@/lib/stream-fix";
-import "@/lib/tool-call-fix";
-import "@/lib/assistantcloud-sanitize";
 
 export interface AppLayoutProps {
   children: React.ReactNode;

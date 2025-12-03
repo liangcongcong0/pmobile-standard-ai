@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
 
   // 使用相对路径引用静态资源（支持任意路径部署）
   assetPrefix: "./",
+  // 开发环境下允许的跨域来源（允许所有地址访问）
+  allowedDevOrigins: ['*'],
 
   // 静态导出模式（生成 HTML 文件）
   output: "export",

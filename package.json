@@ -1,5 +1,5 @@
 {
-  "name": "assistant-ui-starter-cloud",
+  "name": "pmobile-standard-ai",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -20,9 +20,9 @@
     "@ai-sdk/deepseek": "^1.0.25",
     "@ai-sdk/mcp": "^0.0.7",
     "@ai-sdk/openai": "^2.0.46",
-    "@assistant-ui/react": "^0.11.41",
-    "@assistant-ui/react-ai-sdk": "^1.1.12",
-    "@assistant-ui/react-markdown": "^0.11.5",
+    "@assistant-ui/react": "^0.11.47",
+    "@assistant-ui/react-ai-sdk": "^1.1.16",
+    "@assistant-ui/react-markdown": "^0.11.6",
     "@modelcontextprotocol/sdk": "^1.21.0",
     "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-dialog": "^1.1.15",
