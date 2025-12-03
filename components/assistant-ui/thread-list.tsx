@@ -21,18 +21,20 @@ export const ThreadList: FC = () => {
 };
 
 const ThreadListNew: FC = () => {
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { setOpenMobile, isMobile } = useSidebar();
 
   const handleClick = () => {
     if (isMobile) {
-      setOpenMobile(false);
+      setTimeout(() => {
+        setOpenMobile(false);
+      }, 100);
     }
   };
 
   return (
     <ThreadListPrimitive.New asChild>
       <Button
-        className="aui-thread-list-new mt-2 flex items-center justify-start gap-1 rounded-lg px-2.5 py-2 text-start hover:bg-muted data-active:bg-muted"
+        className="aui-thread-list-new flex items-center justify-start gap-1 rounded-lg px-2.5 py-2 text-start hover:bg-muted data-active:bg-muted"
         variant="ghost"
         onClick={handleClick}
       >
@@ -65,21 +67,26 @@ const ThreadListSkeleton: FC = () => {
   );
 };
 
+
 const ThreadListItem: FC = () => {
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { setOpenMobile, isMobile } = useSidebar();
 
   const handleClick = () => {
     if (isMobile) {
-      setOpenMobile(false);
+      // Delay closing the sidebar to allow assistant-ui to complete its internal operations
+      // This prevents the "tapLookupResources" error by ensuring the component isn't unmounted too early
+      setTimeout(() => {
+        setOpenMobile(false);
+      }, 100);
     }
   };
 
   return (
-    <ThreadListItemPrimitive.Root className="aui-thread-list-item flex items-center gap-2 rounded-lg transition-all hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:bg-muted">
-      <ThreadListItemPrimitive.Trigger
-        className="aui-thread-list-item-trigger flex-grow px-3 py-2 text-start"
-        onClick={handleClick}
-      >
+    <ThreadListItemPrimitive.Root
+      className="aui-thread-list-item flex items-center gap-2 rounded-lg transition-all hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:bg-muted"
+      onClick={handleClick}
+    >
+      <ThreadListItemPrimitive.Trigger className="aui-thread-list-item-trigger flex-grow px-3 py-2 text-start">
         <ThreadListItemTitle />
       </ThreadListItemPrimitive.Trigger>
       <ThreadListItemArchive />
@@ -90,7 +97,7 @@ const ThreadListItem: FC = () => {
 const ThreadListItemTitle: FC = () => {
   return (
     <span className="aui-thread-list-item-title text-sm">
-      <ThreadListItemPrimitive.Title fallback="新对话" />
+      <ThreadListItemPrimitive.Title fallback="New Chat" />
     </span>
   );
 };
@@ -101,7 +108,7 @@ const ThreadListItemArchive: FC = () => {
       <TooltipIconButton
         className="aui-thread-list-item-archive mr-3 ml-auto size-4 p-0 text-foreground hover:text-primary"
         variant="ghost"
-        tooltip="删除对话"
+        tooltip="Archive thread"
       >
         <ArchiveIcon />
       </TooltipIconButton>
